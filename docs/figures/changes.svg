@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" viewBox="0 0 460 258" width="620" height="348">
+  <title id="title">Where changes go</title>
+  <desc id="desc">Work in the folder. Review and send selected files to GitHub. Once connected, Cloudflare builds a version that can go live.</desc>
+  <rect width="460" height="258" rx="16" fill="#f6f2e9"/>
+  <g font-family="Arial, sans-serif" text-anchor="middle" font-size="19" fill="#193b40">
+    <rect x="8" y="10" width="138" height="57" rx="10" fill="#ffffff"/>
+    <text x="77" y="33" font-weight="700" font-size="19" fill="#193b40">Codex</text>
+    <text x="77" y="55" font-weight="400" font-size="18" fill="#11605b">edits</text>
+    <path d="M77 69v18m-6 -6 6 6 6 -6" fill="none" stroke="#11605b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="161" y="10" width="138" height="57" rx="10" fill="#ffffff"/>
+    <text x="230" y="33" font-weight="700" font-size="19" fill="#193b40">Studio</text>
+    <text x="230" y="55" font-weight="400" font-size="18" fill="#11605b">preview + save</text>
+    <path d="M230 69v18m-6 -6 6 6 6 -6" fill="none" stroke="#11605b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="314" y="10" width="138" height="57" rx="10" fill="#ffffff"/>
+    <text x="383" y="33" font-weight="700" font-size="19" fill="#193b40">ChatGPT</text>
+    <text x="383" y="55" font-weight="400" font-size="18" fill="#11605b">you apply tips</text>
+    <path d="M383 69v18m-6 -6 6 6 6 -6" fill="none" stroke="#11605b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="8" y="92" width="444" height="52" rx="10" fill="#d3e9e1"/>
+    <circle cx="35" cy="118" r="12.5" fill="#11605b"/>
+    <text x="35" y="124.5" font-weight="700" font-size="18" fill="#fff">1</text>
+    <g transform="translate(66 99) rotate(-6 24 18)">
+    <path d="M1 35V3Q1 1 3 1H18L24 7H46V35Z" fill="#f3b45c" stroke="#193b40" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M8 13V5H37V18H8Z" fill="#fff" stroke="#193b40" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M1 35L6 13H52L46 35Z" fill="#ffd380" stroke="#193b40" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    </g>
+    <text x="278" y="125" font-weight="700" font-size="20" fill="#193b40">Your folder on this computer</text>
+    <path d="M85 144v41m-6 -6 6 6 6 -6" fill="none" stroke="#11605b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="258" y="171" font-weight="400" font-size="18" fill="#193b40">Review and send selected files</text>
+    <rect x="8" y="190" width="151" height="58" rx="10" fill="#fff"/>
+    <circle cx="32" cy="219" r="12.5" fill="#11605b"/>
+    <text x="32" y="225.5" font-weight="700" font-size="18" fill="#fff">2</text>
+    <text x="101" y="226" font-weight="700" font-size="21" fill="#193b40">GitHub</text>
+    <path d="M166 222h78m-7 -6 7 6 -7 6" fill="none" stroke="#11605b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="205" y="212" font-weight="400" font-size="18" fill="#193b40">feeds</text>
+    <rect x="251" y="190" width="201" height="58" rx="10" fill="#f9e8cc"/>
+    <circle cx="273" cy="219" r="12.5" fill="#963c26"/>
+    <text x="273" y="225.5" font-weight="700" font-size="18" fill="#fff">3</text>
+    <text x="362" y="212" font-weight="700" font-size="19" fill="#193b40">Cloudflare</text>
+    <text x="361" y="235" font-weight="700" font-size="18" fill="#963c26">Build → Go live</text>
+  </g>
+</svg>

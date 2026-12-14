@@ -1,0 +1,25 @@
+{
+  "slug": "untitled",
+  "route": "/untitled",
+  "title": "Untitled project",
+  "description": "",
+  "role": "",
+  "award": "",
+  "context": "",
+  "palette": {
+    "accent": "#58666E",
+    "textShade": "#374750",
+    "mobileBase": "#51626B",
+    "middle": "#E1E8E9"
+  },
+  "gallery": [],
+  "highlights": [],
+  "status": "draft",
+  "pdf": {
+    "coverImages": [],
+    "include": false
+  },
+  "editorialMode": "blocks",
+  "metadata": [],
+  "credits": ""
+}

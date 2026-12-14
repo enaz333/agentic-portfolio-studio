@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" viewBox="0 0 460 315" width="620" height="425">
+  <title id="title">What survives closing the window?</title>
+  <desc id="desc">Unsaved edits are temporary. Reopen saved files in Studio, a pushed version in GitHub or a deployed page at its public address. A preview download is a rendered copy.</desc>
+  <rect width="460" height="315" rx="16" fill="#f6f2e9"/>
+  <g font-family="Arial, sans-serif" text-anchor="middle" font-size="19" fill="#193b40">
+    <rect x="10" y="10" width="440" height="53" rx="10" fill="#fff"/>
+    <circle cx="33" cy="36" r="12.5" fill="#963c26"/>
+    <text x="33" y="42.5" font-weight="700" font-size="18" fill="#fff">1</text>
+    <text x="117" y="43" font-weight="700" font-size="19" fill="#193b40">Studio tab</text>
+    <path d="M189 36h24m-7 -6 7 6 -7 6" fill="none" stroke="#11605b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="333" y="43" font-weight="400" font-size="19" fill="#963c26">Save before closing</text>
+    <rect x="10" y="70" width="440" height="53" rx="10" fill="#d3e9e1"/>
+    <circle cx="33" cy="96" r="12.5" fill="#11605b"/>
+    <text x="33" y="102.5" font-weight="700" font-size="18" fill="#fff">2</text>
+    <text x="117" y="103" font-weight="700" font-size="19" fill="#193b40">Local folder</text>
+    <path d="M189 96h24m-7 -6 7 6 -7 6" fill="none" stroke="#11605b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="333" y="103" font-weight="400" font-size="19" fill="#193b40">Reopen in Studio</text>
+    <rect x="10" y="130" width="440" height="53" rx="10" fill="#fff"/>
+    <circle cx="33" cy="156" r="12.5" fill="#11605b"/>
+    <text x="33" y="162.5" font-weight="700" font-size="18" fill="#fff">3</text>
+    <text x="117" y="163" font-weight="700" font-size="19" fill="#193b40">GitHub</text>
+    <path d="M189 156h24m-7 -6 7 6 -7 6" fill="none" stroke="#11605b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="333" y="163" font-weight="400" font-size="19" fill="#193b40">Find a sent version</text>
+    <rect x="10" y="190" width="440" height="53" rx="10" fill="#f9e8cc"/>
+    <circle cx="33" cy="216" r="12.5" fill="#11605b"/>
+    <text x="33" y="222.5" font-weight="700" font-size="18" fill="#fff">4</text>
+    <text x="117" y="223" font-weight="700" font-size="19" fill="#193b40">Live site</text>
+    <path d="M189 216h24m-7 -6 7 6 -7 6" fill="none" stroke="#11605b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="333" y="223" font-weight="400" font-size="19" fill="#193b40">Visit its address</text>
+    <path d="M41 260v23m-7 -7 7 7 7 -7m-20 6v9h26v-9" fill="none" stroke="#193b40" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="254" y="272" font-weight="700" font-size="19" fill="#193b40">Download Preview</text>
+    <text x="254" y="298" font-weight="400" font-size="18" fill="#193b40">Open a rendered copy. Edits stay separate.</text>
+  </g>
+</svg>

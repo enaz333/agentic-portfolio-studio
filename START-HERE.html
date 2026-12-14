@@ -1,0 +1,609 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>How does this project work? · Agentic Portfolio Studio</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #193b40;
+  --teal: #085f58;
+  --rust: #973a23;
+  --tint: #e3f1eb;
+  --rule: #d1dcd4;
+  --paper: #fffdf8;
+  --serif: Georgia, 'Times New Roman', serif;
+  background: var(--paper);
+  color: var(--ink);
+  font: 106.25%/1.58 -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+* { box-sizing: border-box }
+body { margin: 0; border-top: .32rem solid var(--ink) }
+a { color: var(--teal); text-decoration-thickness: .075em; text-underline-offset: .16em }
+a:hover { color: var(--rust) }
+:focus-visible { outline: 3px solid #bd400f; outline-offset: 3px }
+.skip { background: white; padding: .7rem; position: absolute; left: 1rem; top: -10rem }
+.skip:focus { top: 1rem; z-index: 1 }
+.book { display: grid; grid-template-columns: 14rem minmax(0, 41rem); gap: 6%; max-width: 65rem; margin: auto; padding: 0 2rem }
+header { position: sticky; top: 0; max-height: 100vh; overflow: auto; align-self: start; padding: 3.25rem .35rem 1rem }
+.brand { line-height: 1.25; display: flex; align-items: center; gap: .8rem; font: bold 1.15rem var(--serif); color: var(--ink); text-decoration: none }
+.brand span { position: relative; flex: none; display: block; width: 1.45rem; height: 1.72rem; transform: rotate(7deg); border-radius: .15rem; border: 2px solid; background: #f4c26e; box-shadow: -.2rem .15rem var(--ink); margin-left: .22rem }
+.brand span::before { content: ''; position: absolute; inset: 25% 18% auto; height: 15%; border-block: 2px solid }
+nav { font-size: .86rem; margin-top: 2.7rem }
+nav ol { list-style: decimal-leading-zero; padding: .45rem 0 .5rem 1.6rem; margin: .6rem 0; border-block: 1px solid var(--rule) }
+nav li::marker { font-size: .76rem; color: var(--rust); font-weight: 650 }
+nav li a, .help { display: block; padding: .62rem .12rem; color: var(--ink); text-decoration: none; line-height: 1.4 }
+nav a:hover, nav a[aria-current] { color: var(--teal); text-decoration: underline }
+.index { font-size: .74rem; font-weight: 700; text-transform: uppercase; letter-spacing: .13em; text-decoration: none }
+main { padding: 2.75rem 0 6rem; overflow-wrap: anywhere }
+main:focus { outline: 0 }
+h1, h2, h3, h4 { text-wrap: balance; scroll-margin-top: 1.5rem; line-height: 1.15 }
+h1, h2 { font-family: var(--serif); font-weight: 500; letter-spacing: -.034em }
+h1 { font-size: clamp(2.2rem,4.2vw,3.05rem); margin: 0 0 .75rem }
+h1 + p { margin-top: 0; font-size: 1.09rem; line-height: 1.52 }
+h2 { margin: 2rem 0 .85rem; font-size: 1.95rem }
+h2.chapter { display: flex; gap: .6em; align-items: flex-start; font-size: 2.42rem; padding-top: 1.25rem; border-top: 2px solid var(--ink); margin-top: 3rem }
+.number { display: grid; place-items: center; flex-shrink: 0; width: 1.85em; height: 1.85em; font-size: .61em; font-style: italic; background: #fae2bd; color: #84311c; border-radius: 50% }
+h3 { font: 650 1.24rem/1.3 -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; letter-spacing: -.016em; margin: 2.4rem 0 .6rem }
+h4 { font-size: 1.06rem; color: var(--teal); margin: 1.8rem 0 .7rem }
+p { margin: .95rem 0 }
+main ol, main ul { padding-left: 1.42em; margin: 1rem 0 }
+main li { padding-left: .38em; margin: .62em 0 }
+main li::marker { font-weight: bold; color: var(--rust) }
+figure { margin: 1.25rem auto }
+figure img { display: block; width: 100%; height: auto; max-width: 35rem; margin: auto }
+h1 + p + figure img { max-width: 31.5rem }
+.jump, .check, blockquote { padding: .76rem 1rem; background: var(--tint); border-left: 3px solid var(--teal); margin: 1rem 0; font-size: .96rem }
+.jump strong, .check strong { color: var(--teal) }
+blockquote { background: #faf0df; border-color: var(--rust) }
+blockquote p { margin: .15rem 0 }
+.next { font-weight: 600; margin-top: 2rem }
+table { line-height: 1.45; font-size: .93rem; width: 100%; border-collapse: collapse; text-align: left; margin: 1rem 0 }
+th, td { vertical-align: top; padding: .75em .85em; border-bottom: 1px solid var(--rule) }
+th { background: var(--ink); color: white }
+td:first-child { width: 28% }
+td:nth-child(2):not(:last-child) { white-space: nowrap }
+td strong { color: var(--teal) }
+code { font: .91em/1.55 ui-monospace, 'SF Mono', Consolas, monospace; background: #f0ede5; padding: .08em .22em; border-radius: .2rem }
+.sample { border-radius: .65rem; overflow: hidden; margin: 1.2rem 0; border: 1px solid #afc9bf; background: white }
+.label { display: flex; align-items: center; flex-wrap: wrap; gap: .55rem; justify-content: space-between; font-size: .86rem; padding: .6rem .95rem; background: var(--tint) }
+.sh .label { background: #fbe6c3 }
+.label span:empty { display: none }
+button { background: white; color: var(--ink); font: inherit; font-weight: 600; border: 1px solid var(--teal); padding: .35rem .7rem; border-radius: .4rem; cursor: pointer }
+button:hover { background: var(--ink); color: white }
+pre { margin: 0; padding: 1.15rem; white-space: pre-wrap; overflow-wrap: anywhere; font: inherit }
+pre:focus-visible { outline-offset: -4px }
+pre code { padding: 0; background: none }
+.text code { font: inherit }
+.sh pre { background: #132f34; color: #fff }
+.sh pre:focus-visible { outline-color: #ffce7b }
+@media (max-width: 920px) {
+  .book { display: block; max-width: 45rem; padding: 0 clamp(1rem, 5vw, 2rem) }
+  header { padding: 1.2rem .1rem; position: static; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem; overflow: visible; border-bottom: 1px solid var(--rule) }
+  nav { margin: 0 }
+  nav ol, .help { display: none }
+  .brand { font-size: .98rem }
+  .index { letter-spacing: .06em }
+  main { padding-top: 1.55rem }
+}
+@media (max-width: 600px) {
+  h1 + p { font-size: 1rem }
+  h2, h2.chapter { font-size: 1.74rem }
+  h2.chapter { gap: .36em }
+  h3 { font-size: 1.15rem }
+  figure { margin-inline: -.52rem }
+  main li { padding-left: .12em }
+  table, tbody, tr, td { display: block }
+  thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+  tr { border-top: 1px solid #abbcb5; padding: .6rem 0 }
+  td, td:first-child { width: auto; padding: .25rem 0; border: none }
+  td::before { content: attr(data-label) '  '; font-weight: 650; color: var(--rust); margin-right: .35rem }
+  pre { padding: .88rem }
+  .label { padding: .65rem .85rem }
+}
+@media print {
+  :root { font-size: 11pt }
+  .book { display: block; padding: 0 }
+  header, button, .skip { display: none }
+  h2.chapter { break-before: page }
+  h3 { break-after: avoid }
+  .sample, tr, figure { break-inside: avoid }
+  .sh pre, th { color: var(--ink); background: white }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#start">Skip to guide</a>
+<div class="book"><header>
+<a class="brand" href="#start"><span aria-hidden="true"></span>Agentic Portfolio Studio</a>
+<nav aria-label="Chapters"><a class="index" href="#contents">Contents</a>
+<ol>
+<li><a href="#1-set-up-your-computer">Set up your computer</a></li>
+<li><a href="#2-make-your-first-project">Make your first project</a></li>
+<li><a href="#3-refine-it-in-studio">Refine it in Studio</a></li>
+<li><a href="#4-keep-a-copy-on-github">Keep a copy on GitHub</a></li>
+<li><a href="#5-go-live-with-cloudflare">Go live with Cloudflare</a></li>
+<li><a href="#6-make-changes-later">Make changes later</a></li>
+</ol>
+<a class="help" href="#if-something-goes-wrong">Troubleshooting</a></nav></header>
+<main id="start" tabindex="-1">
+<h1 id="how-does-this-project-work">How does this project work?</h1>
+<p>Your portfolio starts as a folder on your computer. Codex can turn your story and photos into a draft, and Studio lets you adjust what you see. When you decide to share it, GitHub can keep the version you send and Cloudflare can build a public website from it.</p>
+<figure><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHJvbGU9ImltZyIgYXJpYS1sYWJlbGxlZGJ5PSJ0aXRsZSBkZXNjIiB2aWV3Qm94PSIwIDAgNDYwIDI1OCIgd2lkdGg9IjYyMCIgaGVpZ2h0PSIzNDgiPgogIDx0aXRsZSBpZD0idGl0bGUiPldoZXJlIGNoYW5nZXMgZ288L3RpdGxlPgogIDxkZXNjIGlkPSJkZXNjIj5Xb3JrIGluIHRoZSBmb2xkZXIuIFJldmlldyBhbmQgc2VuZCBzZWxlY3RlZCBmaWxlcyB0byBHaXRIdWIuIE9uY2UgY29ubmVjdGVkLCBDbG91ZGZsYXJlIGJ1aWxkcyBhIHZlcnNpb24gdGhhdCBjYW4gZ28gbGl2ZS48L2Rlc2M+CiAgPHJlY3Qgd2lkdGg9IjQ2MCIgaGVpZ2h0PSIyNTgiIHJ4PSIxNiIgZmlsbD0iI2Y2ZjJlOSIvPgogIDxnIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxOSIgZmlsbD0iIzE5M2I0MCI+CiAgICA8cmVjdCB4PSI4IiB5PSIxMCIgd2lkdGg9IjEzOCIgaGVpZ2h0PSI1NyIgcng9IjEwIiBmaWxsPSIjZmZmZmZmIi8+CiAgICA8dGV4dCB4PSI3NyIgeT0iMzMiIGZvbnQtd2VpZ2h0PSI3MDAiIGZvbnQtc2l6ZT0iMTkiIGZpbGw9IiMxOTNiNDAiPkNvZGV4PC90ZXh0PgogICAgPHRleHQgeD0iNzciIHk9IjU1IiBmb250LXdlaWdodD0iNDAwIiBmb250LXNpemU9IjE4IiBmaWxsPSIjMTE2MDViIj5lZGl0czwvdGV4dD4KICAgIDxwYXRoIGQ9Ik03NyA2OXYxOG0tNiAtNiA2IDYgNiAtNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTE2MDViIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgPHJlY3QgeD0iMTYxIiB5PSIxMCIgd2lkdGg9IjEzOCIgaGVpZ2h0PSI1NyIgcng9IjEwIiBmaWxsPSIjZmZmZmZmIi8+CiAgICA8dGV4dCB4PSIyMzAiIHk9IjMzIiBmb250LXdlaWdodD0iNzAwIiBmb250LXNpemU9IjE5IiBmaWxsPSIjMTkzYjQwIj5TdHVkaW88L3RleHQ+CiAgICA8dGV4dCB4PSIyMzAiIHk9IjU1IiBmb250LXdlaWdodD0iNDAwIiBmb250LXNpemU9IjE4IiBmaWxsPSIjMTE2MDViIj5wcmV2aWV3ICsgc2F2ZTwvdGV4dD4KICAgIDxwYXRoIGQ9Ik0yMzAgNjl2MThtLTYgLTYgNiA2IDYgLTYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzExNjA1YiIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICAgIDxyZWN0IHg9IjMxNCIgeT0iMTAiIHdpZHRoPSIxMzgiIGhlaWdodD0iNTciIHJ4PSIxMCIgZmlsbD0iI2ZmZmZmZiIvPgogICAgPHRleHQgeD0iMzgzIiB5PSIzMyIgZm9udC13ZWlnaHQ9IjcwMCIgZm9udC1zaXplPSIxOSIgZmlsbD0iIzE5M2I0MCI+Q2hhdEdQVDwvdGV4dD4KICAgIDx0ZXh0IHg9IjM4MyIgeT0iNTUiIGZvbnQtd2VpZ2h0PSI0MDAiIGZvbnQtc2l6ZT0iMTgiIGZpbGw9IiMxMTYwNWIiPnlvdSBhcHBseSB0aXBzPC90ZXh0PgogICAgPHBhdGggZD0iTTM4MyA2OXYxOG0tNiAtNiA2IDYgNiAtNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTE2MDViIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgPHJlY3QgeD0iOCIgeT0iOTIiIHdpZHRoPSI0NDQiIGhlaWdodD0iNTIiIHJ4PSIxMCIgZmlsbD0iI2QzZTllMSIvPgogICAgPGNpcmNsZSBjeD0iMzUiIGN5PSIxMTgiIHI9IjEyLjUiIGZpbGw9IiMxMTYwNWIiLz4KICAgIDx0ZXh0IHg9IjM1IiB5PSIxMjQuNSIgZm9udC13ZWlnaHQ9IjcwMCIgZm9udC1zaXplPSIxOCIgZmlsbD0iI2ZmZiI+MTwvdGV4dD4KICAgIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDY2IDk5KSByb3RhdGUoLTYgMjQgMTgpIj4KICAgIDxwYXRoIGQ9Ik0xIDM1VjNRMSAxIDMgMUgxOEwyNCA3SDQ2VjM1WiIgZmlsbD0iI2YzYjQ1YyIgc3Ryb2tlPSIjMTkzYjQwIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgPHBhdGggZD0iTTggMTNWNUgzN1YxOEg4WiIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjMTkzYjQwIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgPHBhdGggZD0iTTEgMzVMNiAxM0g1Mkw0NiAzNVoiIGZpbGw9IiNmZmQzODAiIHN0cm9rZT0iIzE5M2I0MCIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICAgIDwvZz4KICAgIDx0ZXh0IHg9IjI3OCIgeT0iMTI1IiBmb250LXdlaWdodD0iNzAwIiBmb250LXNpemU9IjIwIiBmaWxsPSIjMTkzYjQwIj5Zb3VyIGZvbGRlciBvbiB0aGlzIGNvbXB1dGVyPC90ZXh0PgogICAgPHBhdGggZD0iTTg1IDE0NHY0MW0tNiAtNiA2IDYgNiAtNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTE2MDViIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgPHRleHQgeD0iMjU4IiB5PSIxNzEiIGZvbnQtd2VpZ2h0PSI0MDAiIGZvbnQtc2l6ZT0iMTgiIGZpbGw9IiMxOTNiNDAiPlJldmlldyBhbmQgc2VuZCBzZWxlY3RlZCBmaWxlczwvdGV4dD4KICAgIDxyZWN0IHg9IjgiIHk9IjE5MCIgd2lkdGg9IjE1MSIgaGVpZ2h0PSI1OCIgcng9IjEwIiBmaWxsPSIjZmZmIi8+CiAgICA8Y2lyY2xlIGN4PSIzMiIgY3k9IjIxOSIgcj0iMTIuNSIgZmlsbD0iIzExNjA1YiIvPgogICAgPHRleHQgeD0iMzIiIHk9IjIyNS41IiBmb250LXdlaWdodD0iNzAwIiBmb250LXNpemU9IjE4IiBmaWxsPSIjZmZmIj4yPC90ZXh0PgogICAgPHRleHQgeD0iMTAxIiB5PSIyMjYiIGZvbnQtd2VpZ2h0PSI3MDAiIGZvbnQtc2l6ZT0iMjEiIGZpbGw9IiMxOTNiNDAiPkdpdEh1YjwvdGV4dD4KICAgIDxwYXRoIGQ9Ik0xNjYgMjIyaDc4bS03IC02IDcgNiAtNyA2IiBmaWxsPSJub25lIiBzdHJva2U9IiMxMTYwNWIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgICA8dGV4dCB4PSIyMDUiIHk9IjIxMiIgZm9udC13ZWlnaHQ9IjQwMCIgZm9udC1zaXplPSIxOCIgZmlsbD0iIzE5M2I0MCI+ZmVlZHM8L3RleHQ+CiAgICA8cmVjdCB4PSIyNTEiIHk9IjE5MCIgd2lkdGg9IjIwMSIgaGVpZ2h0PSI1OCIgcng9IjEwIiBmaWxsPSIjZjllOGNjIi8+CiAgICA8Y2lyY2xlIGN4PSIyNzMiIGN5PSIyMTkiIHI9IjEyLjUiIGZpbGw9IiM5NjNjMjYiLz4KICAgIDx0ZXh0IHg9IjI3MyIgeT0iMjI1LjUiIGZvbnQtd2VpZ2h0PSI3MDAiIGZvbnQtc2l6ZT0iMTgiIGZpbGw9IiNmZmYiPjM8L3RleHQ+CiAgICA8dGV4dCB4PSIzNjIiIHk9IjIxMiIgZm9udC13ZWlnaHQ9IjcwMCIgZm9udC1zaXplPSIxOSIgZmlsbD0iIzE5M2I0MCI+Q2xvdWRmbGFyZTwvdGV4dD4KICAgIDx0ZXh0IHg9IjM2MSIgeT0iMjM1IiBmb250LXdlaWdodD0iNzAwIiBmb250LXNpemU9IjE4IiBmaWxsPSIjOTYzYzI2Ij5CdWlsZCDihpIgR28gbGl2ZTwvdGV4dD4KICA8L2c+Cjwvc3ZnPg==" alt="Codex edits files, Studio previews and saves, and you apply ChatGPT suggestions. After review, send a version to GitHub. A connected Cloudflare build can put the site online."></figure>
+<p class="jump"><strong>Just trying it?</strong> <a href="#1-set-up-your-computer">Open the folder and try one edit</a>. If Studio is already open, <a href="#2-make-your-first-project">start with a conversation</a>.</p>
+<h2 id="which-tool-should-i-open">Which tool should I open?</h2>
+<table>
+<thead>
+<tr>
+<th>I want to…</th>
+<th>Open</th>
+<th>Try this</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-label="I want to…">Start a project or make a bigger change</td>
+<td data-label="Open"><strong>Codex</strong></td>
+<td data-label="Try this">Open your folder and <a href="#2-make-your-first-project">paste the first-project request</a> to turn an interview and photos into a page.</td>
+</tr>
+<tr>
+<td data-label="I want to…">Think through a detail</td>
+<td data-label="Open"><strong>ChatGPT</strong></td>
+<td data-label="Try this">Paste one paragraph for a shorter version. Copy the words you like into Studio or ask Codex to apply them.</td>
+</tr>
+<tr>
+<td data-label="I want to…">Edit something I can see</td>
+<td data-label="Open"><strong>Studio</strong></td>
+<td data-label="Try this">Choose <strong>Projects</strong>, change a caption or crop and check <strong>Mobile</strong>. Choose <strong>Save locally</strong> to keep it.</td>
+</tr>
+</tbody></table>
+<p><strong>GitHub</strong> stores versions of the files you send there. <strong>Cloudflare</strong> can host the pages your project builds once you connect it.</p>
+<p>You can try the portfolio and Studio without either account. Codex and ChatGPT are optional AI tools with their own sign-in. For this guide, “Codex” means the coding assistant working in your local folder. A regular chat can suggest wording. You choose what to apply.</p>
+<p><strong>Already on GitHub?</strong> <a href="#edit-from-a-chat-without-a-local-folder">Connect ChatGPT or Codex and edit without a local folder</a>.</p>
+<h2 id="contents">Contents</h2>
+<ol>
+<li><a href="#1-set-up-your-computer">Set up your computer</a></li>
+<li><a href="#2-make-your-first-project">Make your first project</a></li>
+<li><a href="#3-refine-it-in-studio">Refine it in Studio</a></li>
+<li><a href="#4-keep-a-copy-on-github">Keep a copy on GitHub</a></li>
+<li><a href="#5-go-live-with-cloudflare">Go live with Cloudflare</a></li>
+<li><a href="#6-make-changes-later">Make changes later</a></li>
+</ol>
+<p>Chapters 1–3 work on your computer. Chapters 4 and 5 are optional. <a href="#if-something-goes-wrong">Jump to troubleshooting</a> whenever you need it.</p>
+<h2 id="1-set-up-your-computer" class="chapter"><span class="number">1</span> Set up your computer</h2>
+<p>You’ll open two views in a browser and try an edit you can undo. You need a Mac or Windows computer and an internet connection for the first install.</p>
+<h3 id="find-the-right-folder">Find the right folder</h3>
+<ol>
+<li>On the download page, choose the <strong>source ZIP</strong>. On a GitHub repository page, use <a href="https://docs.github.com/en/repositories/working-with-files/using-files/downloading-source-code-archives"><strong>Code</strong> → <strong>Download ZIP</strong></a>. A ZIP is a packed copy of the files. Downloading one doesn’t create a repository in your account.</li>
+<li>On a Mac, double-click the ZIP. On Windows, right-click it and choose <strong>Extract All</strong>, then <strong>Extract</strong>.</li>
+<li>Move the extracted folder to a place you can find tomorrow. Choose a private location on your computer outside automatic sharing or syncing. Keep the ZIP as a clean backup.</li>
+<li>Open the folder. If all you see is one more folder, open that too. Find <strong>START-HERE.html</strong>, <strong>package.json</strong>, <strong>sites</strong> and <strong>scripts</strong> together. This is the project folder, sometimes called its <em>root</em>.</li>
+</ol>
+<p>Double-click <strong>START-HERE.html</strong> to read this guide offline. If you already have your own working copy, use that folder and skip extraction. Never unpack a fresh ZIP over work you want to keep.</p>
+<h3 id="let-codex-start-it">Let Codex start it</h3>
+<ol>
+<li>Follow <a href="https://developers.openai.com/codex/quickstart/">OpenAI’s desktop setup</a> to download the app for your computer. Install it, open it and sign in. You may see the name ChatGPT on the app.</li>
+<li>Choose the option to open a folder on this computer. Select the folder with <strong>package.json</strong> inside it. Check its name before granting access. Avoid selecting your entire Documents folder.</li>
+<li>Start a chat for that folder. Copy the request below. Click in the message box, paste with <strong>Command+V</strong> on Mac or <strong>Ctrl+V</strong> on Windows, then press Return or Enter.</li>
+</ol>
+<div class="sample text"><div class="label"><strong>In Codex · Start my local preview</strong></div><pre tabindex="0"><code>Read this starter’s README.md, AGENTS.md and package scripts. Check for Node.js 22 and npm. Help me install anything missing, asking before changing my computer. Install the locked packages, run the checks and start the local preview. Give me the Portfolio and Studio links and tell me how to stop the preview. Keep my files and the blank draft intact. Don’t connect accounts or publish.</code></pre></div>
+<p class="check"><strong>You should see</strong> two links in the reply after setup. Open <strong>Studio</strong> and <a href="#try-one-edit">try your first edit</a>. If Codex cannot keep the preview running, use the manual path below. Never paste the paragraph above into a terminal.</p>
+<h3 id="start-without-codex">Start without Codex</h3>
+<p>A <em>terminal</em> is a window where you type short instructions to your computer. Node.js runs the portfolio tools. Its companion npm installs the pieces they need.</p>
+<ol>
+<li>Install <strong>Node.js 22</strong> if you don’t already have it. On the <a href="https://nodejs.org/en/download">Node.js download page</a>, choose a version starting with <strong>22</strong> and the installer for your computer. Open the Mac <code>.pkg</code> or Windows <code>.msi</code> file and keep npm selected.</li>
+<li>Open a terminal in the project folder. Choose the instructions for your computer.<ul>
+<li><strong>Mac</strong> — Press <strong>Command+Space</strong>, type <code>Terminal</code> and press Return. Type <code>cd</code> followed by a space, drag the project folder from Finder into the window and press Return. This puts the terminal inside that folder.</li>
+<li><strong>Windows</strong> — Open the project folder in File Explorer. Click its address bar, type <code>cmd</code> and press Enter. A Command Prompt opens there.</li>
+</ul>
+</li>
+<li>In that window, type or paste <strong>one line at a time</strong>. Press Enter after each line and wait for it to finish.</li>
+</ol>
+<div class="sample sh"><div class="label"><strong>In Terminal or Command Prompt · Check the tools</strong></div><pre tabindex="0"><code>node -v
+npm -v</code></pre></div>
+<p class="check"><strong>You should see</strong> a number beginning with <code>v22.</code> and then an npm version number. The walkthrough used npm 10.9.8 with Node.js 22.23.2. If the first number differs, ask Codex to help select Node 22 without replacing versions used by your other projects. If a command is missing, close and reopen the terminal after installation.</p>
+<ol start="4">
+<li>Run these lines in the same window. The first downloads the versions listed in <code>package-lock.json</code>, a file that keeps installations consistent. The second starts a small program on your computer that serves the preview.</li>
+</ol>
+<div class="sample sh"><div class="label"><strong>In Terminal or Command Prompt · Install and start</strong></div><pre tabindex="0"><code>npm ci
+npm run dev</code></pre></div>
+<p>Leave the window open. The last command keeps running. If you see a message about a missing <code>package.json</code>, go back to <a href="#find-the-right-folder">Find the right folder</a>.</p>
+<h3 id="try-one-edit">Try one edit</h3>
+<ol>
+<li>Open the printed <strong>Portfolio</strong> link in your browser. Usually it is <a href="http://127.0.0.1:8877/">http://127.0.0.1:8877/</a>. This address stays on this computer. Keep the server private because it has no password.</li>
+<li>Open <strong>Studio</strong> in a second tab, usually <a href="http://127.0.0.1:8877/studio">http://127.0.0.1:8877/studio</a>.</li>
+<li>In <strong>Projects</strong>, find <strong>Untitled project</strong>. If you can’t see the fields under the row, click its title once. On a narrow screen, look below the preview.</li>
+<li>Under <strong>Copy</strong>, type a different <strong>Title</strong>. Click outside the box.</li>
+<li>Choose <strong>Undo</strong> at the top. Leave the original title in place so Codex can reuse this empty draft.</li>
+</ol>
+<p class="check"><strong>You should see</strong> the title change and change back. The Portfolio tab still says “No projects yet.” A <em>draft</em> is work you can edit in Studio while keeping it out of the public pages.</p>
+<blockquote>
+<p><strong>You can stop here.</strong> Close the tabs and press <strong>Ctrl+C</strong> in the terminal running the preview. If Codex started it, ask it to stop that local server. Tomorrow, open the same folder, run <code>npm run dev</code> or ask Codex to start it, and reopen the printed Studio link. Repeat <code>npm ci</code> only for a fresh copy or a changed lockfile.</p>
+</blockquote>
+<p class="next"><a href="#2-make-your-first-project">Next · Tell your story</a> · <a href="#contents">Contents</a></p>
+<h2 id="2-make-your-first-project" class="chapter"><span class="number">2</span> Make your first project</h2>
+<p>Open your starter folder in Codex. Paste this request into the conversation and press Enter. You can start before you have the photos.</p>
+<div class="sample text"><div class="label"><strong>In Codex · Turn a conversation into a draft</strong></div><pre tabindex="0"><code>Read AGENTS.md and docs/FIRST-PROJECT.md in this folder. Help me turn a conversation and the materials I share into one editable project. First tell me where to put my transcript and media outside the project. I may send several batches. Wait until I say “That’s everything” before drafting.
+
+Then look at what you can actually open. Find what I made, what I contributed and the decision that makes this story worth telling. Ask up to three short questions only if the answers would change the page. If you have enough, start writing.
+
+Reuse the empty project if it’s untouched. Keep my voice, credit collaborators and use only material I’ve cleared for this draft. Choose and sequence the images. Build the story with Studio-editable text and photos where supported. Save it in this folder. Show me the Studio link, explain your choices and tell me what you couldn’t verify. Leave the project a draft. Don’t upload or publish it.</code></pre></div>
+<p class="check"><strong>You should see</strong> a suggestion for a separate input folder and a promise to wait. Codex should hold off on writing the page until you finish sharing.</p>
+<figure><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHJvbGU9ImltZyIgYXJpYS1sYWJlbGxlZGJ5PSJ0aXRsZSBkZXNjIiB2aWV3Qm94PSIwIDAgNDYwIDM0MiIgd2lkdGg9IjYyMCIgaGVpZ2h0PSI0NjEiPgogIDx0aXRsZSBpZD0idGl0bGUiPkhvdyB5b3VyIHN0b3J5IGJlY29tZXMgYSBwYWdlPC90aXRsZT4KICA8ZGVzYyBpZD0iZGVzYyI+R2F0aGVyIGEgdHJhbnNjcmlwdCBhbmQgY2xlYXJlZCBtZWRpYS4gQXNrIENvZGV4IHRvIGZpbmQgYSBkZWNpc2lvbiwgdGhlbiByZXZpZXcgdGhlIGRyYWZ0IGluIFN0dWRpby4gWW91IGRlY2lkZSB3aGVuIGl0IGlzIHJlYWR5LjwvZGVzYz4KICA8cmVjdCB3aWR0aD0iNDYwIiBoZWlnaHQ9IjM0MiIgcng9IjE2IiBmaWxsPSIjZjZmMmU5Ii8+CiAgPGcgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE5IiBmaWxsPSIjMTkzYjQwIj4KICAgIDxyZWN0IHg9IjEwIiB5PSIxMCIgd2lkdGg9IjQ0MCIgaGVpZ2h0PSIxMTIiIHJ4PSIxMCIgZmlsbD0iI2ZmZiIvPgogICAgPHBhdGggZD0iTTIwIDQzTDYyIDMwTDg0IDk0TDQxIDEwOFoiIGZpbGw9IiNmNWJlNzAiIHN0cm9rZT0iIzE5M2I0MCIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICAgIDxwYXRoIGQ9Ik0yNiAzMEw3NyAzNEw3MiAxMDFMMjEgOTdaIiBmaWxsPSJ3aGl0ZSIgc3Ryb2tlPSIjMTkzYjQwIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgPHBhdGggZD0iTTM1IDY5TDYzIDcxTTM0IDc3TDY1IDc5TTMzIDg1TDUxIDg2IiBmaWxsPSJub25lIiBzdHJva2U9IiMxMTYwNWIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgICA8cGF0aCBkPSJNMzUgNDh2Nm02IC0xMnYxOG02IC0xNHYxMW02IC0xM3YxN202IC0xM3Y3bTYgLTV2MyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOTYzYzI2IiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoODcgMzEpIHJvdGF0ZSg3IDI5IDM0KSI+CiAgICA8cGF0aCBkPSJNMSAySDYwVjY3SDFaIiBmaWxsPSJ3aGl0ZSIgc3Ryb2tlPSIjMTkzYjQwIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgPHJlY3QgeD0iNyIgeT0iOCIgd2lkdGg9IjQ3IiBoZWlnaHQ9IjQ0IiByeD0iMSIgZmlsbD0iI2NkZTllNyIvPgogICAgPGNpcmNsZSBjeD0iNDEiIGN5PSIyMCIgcj0iNyIgZmlsbD0iI2VmYTU0NCIvPgogICAgPHBhdGggZD0iTTcgNDBMMjEgMjVMMzYgNDBMNDUgMzJMNTQgNDFWNTJIN1oiIGZpbGw9IiMzMTg3N2MiIHN0cm9rZT0iIzExNjA1YiIgc3Ryb2tlLXdpZHRoPSIxIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICAgIDxwYXRoIGQ9Ik0xMCA1OUgzMSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTE2MDViIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgPC9nPgogICAgPGNpcmNsZSBjeD0iMTg0IiBjeT0iMzgiIHI9IjEyLjUiIGZpbGw9IiMxMTYwNWIiLz4KICAgIDx0ZXh0IHg9IjE4NCIgeT0iNDQuNSIgZm9udC13ZWlnaHQ9IjcwMCIgZm9udC1zaXplPSIxOCIgZmlsbD0iI2ZmZiI+MTwvdGV4dD4KICAgIDx0ZXh0IHg9IjMxNyIgeT0iNDUiIGZvbnQtd2VpZ2h0PSI3MDAiIGZvbnQtc2l6ZT0iMjAiIGZpbGw9IiMxOTNiNDAiPkdhdGhlciBhIHJvdWdoIHN0b3J5PC90ZXh0PgogICAgPHRleHQgeD0iMzA2IiB5PSI3NSIgZm9udC13ZWlnaHQ9IjQwMCIgZm9udC1zaXplPSIxOSIgZmlsbD0iIzE5M2I0MCI+QSB0cmFuc2NyaXB0ICsgcGhvdG9zPC90ZXh0PgogICAgPHRleHQgeD0iMzA2IiB5PSI5OCIgZm9udC13ZWlnaHQ9IjQwMCIgZm9udC1zaXplPSIxOSIgZmlsbD0iIzE5M2I0MCI+eW91IGNhbiBzaGFyZTwvdGV4dD4KICAgIDxwYXRoIGQ9Ik0yMzAgMTI1djE5bS02IC02IDYgNiA2IC02IiBmaWxsPSJub25lIiBzdHJva2U9IiMxMTYwNWIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgICA8cmVjdCB4PSIxMCIgeT0iMTQ4IiB3aWR0aD0iNDQwIiBoZWlnaHQ9IjU0IiByeD0iMTAiIGZpbGw9IiNkM2U5ZTEiLz4KICAgIDxjaXJjbGUgY3g9IjM3IiBjeT0iMTc1IiByPSIxMi41IiBmaWxsPSIjMTE2MDViIi8+CiAgICA8dGV4dCB4PSIzNyIgeT0iMTgxLjUiIGZvbnQtd2VpZ2h0PSI3MDAiIGZvbnQtc2l6ZT0iMTgiIGZpbGw9IiNmZmYiPjI8L3RleHQ+CiAgICA8dGV4dCB4PSIyNDUiIHk9IjE4MiIgZm9udC13ZWlnaHQ9IjcwMCIgZm9udC1zaXplPSIyMCIgZmlsbD0iIzE5M2I0MCI+RmluZCBhIGRlY2lzaW9uIGFuZCB3aGF0IGNoYW5nZWQ8L3RleHQ+CiAgICA8cGF0aCBkPSJNMTAzIDIwNXYyNm0tNiAtNiA2IDYgNiAtNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTE2MDViIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgPHJlY3QgeD0iMTAiIHk9IjIzNSIgd2lkdGg9IjE4NiIgaGVpZ2h0PSI5NiIgcng9IjEwIiBmaWxsPSJ3aGl0ZSIvPgogICAgPGNpcmNsZSBjeD0iMzQiIGN5PSIyNTkiIHI9IjEyLjUiIGZpbGw9IiMxMTYwNWIiLz4KICAgIDx0ZXh0IHg9IjM0IiB5PSIyNjUuNSIgZm9udC13ZWlnaHQ9IjcwMCIgZm9udC1zaXplPSIxOCIgZmlsbD0iI2ZmZiI+MzwvdGV4dD4KICAgIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDc0IDI0NCkiPgogICAgPHBhdGggZD0iTTAgMEg2MFY1MkgwWiIgZmlsbD0id2hpdGUiIHN0cm9rZT0iIzE5M2I0MCIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICAgIDxwYXRoIGQ9Ik0wIDEwSDYwTTYgNUg4TTEzIDVIMTVNMjAgNUgyMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTE2MDViIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgPHJlY3QgeD0iNiIgeT0iMTYiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyOSIgcng9IjIiIGZpbGw9IiNmOWNiODgiLz4KICAgIDxwYXRoIGQ9Ik0zMyAxOUg1NE0zMyAyNkg1ME0zMyAzM0g1M00zMyA0MEg0NCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTE2MDViIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgPC9nPgogICAgPHRleHQgeD0iMTA0IiB5PSIzMjAiIGZvbnQtd2VpZ2h0PSI3MDAiIGZvbnQtc2l6ZT0iMTkiIGZpbGw9IiMxOTNiNDAiPlJlYWQgdGhlIGRyYWZ0PC90ZXh0PgogICAgPHBhdGggZD0iTTIwNCAyODZoNTBtLTcgLTYgNyA2IC03IDYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzExNjA1YiIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICAgIDxyZWN0IHg9IjI2MyIgeT0iMjM1IiB3aWR0aD0iMTg3IiBoZWlnaHQ9Ijk2IiByeD0iMTAiIGZpbGw9IiNmOWU4Y2MiLz4KICAgIDxjaXJjbGUgY3g9IjI4NiIgY3k9IjI1OSIgcj0iMTIuNSIgZmlsbD0iIzk2M2MyNiIvPgogICAgPHRleHQgeD0iMjg2IiB5PSIyNjUuNSIgZm9udC13ZWlnaHQ9IjcwMCIgZm9udC1zaXplPSIxOCIgZmlsbD0iI2ZmZiI+NDwvdGV4dD4KICAgIDxwYXRoIGQ9Ik0zNDYgMjUybDcgNyAxMiAtMTQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzExNjA1YiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICAgIDx0ZXh0IHg9IjM1NiIgeT0iMjgzIiBmb250LXdlaWdodD0iNzAwIiBmb250LXNpemU9IjE5IiBmaWxsPSIjMTkzYjQwIj5SZXZpZXcgaW48L3RleHQ+CiAgICA8dGV4dCB4PSIzNTYiIHk9IjMwMyIgZm9udC13ZWlnaHQ9IjcwMCIgZm9udC1zaXplPSIxOSIgZmlsbD0iIzE5M2I0MCI+U3R1ZGlvLiBZb3U8L3RleHQ+CiAgICA8dGV4dCB4PSIzNTYiIHk9IjMyNCIgZm9udC13ZWlnaHQ9IjcwMCIgZm9udC1zaXplPSIxOSIgZmlsbD0iIzE5M2I0MCI+YXBwcm92ZS48L3RleHQ+CiAgPC9nPgo8L3N2Zz4=" alt="Gather rough speech and cleared images. Find one decision, make a draft, then check the page in Studio and decide whether to approve it."></figure>
+<p>Give Codex your words and any images you can share. It will look for a decision that shaped the work and build a draft. You review it in Studio and decide when it’s ready.</p>
+<h3 id="tell-it-to-a-curious-friend">Tell it to a curious friend</h3>
+<p>Record a voice memo or type a few lines. Thirty seconds can be enough. Five minutes or half an hour can work too. Start with the part you remember most clearly.</p>
+<ul>
+<li>What did someone see, hear or do when they encountered the work?</li>
+<li>What almost went differently? What made you change your mind?</li>
+<li>Which part was yours? Who else should get credit?</li>
+<li>What changed afterward? What were you only hoping would change?</li>
+<li>If you could show me one photo, what should I notice in it?</li>
+</ul>
+<p>You don’t have to answer every question. A correction halfway through a sentence can be the most useful part.</p>
+<h3 id="turn-speech-into-text">Turn speech into text</h3>
+<p>A <em>transcript</em> is the written version of what you said. Rough is fine.</p>
+<ol>
+<li>On a supported iPhone, open <strong>Voice Memos</strong> and record yourself. Tap the recording when you’re finished.</li>
+<li>Tap <strong>More</strong> (the three dots), then <strong>Copy Transcript</strong>. To select a shorter passage use <strong>View Transcript</strong>. <a href="https://support.apple.com/guide/iphone/view-a-transcription-iph00953a982/ios">Apple’s instructions</a> cover supported devices, languages and regions.</li>
+<li>Paste the text into a private note. Transfer it to your computer using a method you trust. Check names, roles, numbers and any places where the transcription missed a word like “didn’t”.</li>
+<li>Paste the approved text into the Codex conversation, or save it as <code>story.txt</code> in the separate input folder.</li>
+</ol>
+<p><strong>No transcript button?</strong> Dictate into a note using the microphone on your phone keyboard, or type the parts you remember. On any device, a brief text summary works. If Codex can’t open audio, video or attachments, give it the relevant words and a description of what a frame shows. It can leave the actual file out.</p>
+<h3 id="share-only-what-youve-cleared">Share only what you’ve cleared</h3>
+<p>Letting an AI tool read a file can share its contents with that service. Publishing a website is a separate decision. Get permission for both uses where needed. Keep confidential material, personal addresses, private conversations and uncleared faces out of the material you share.</p>
+<ol>
+<li>Create a folder called <strong>Project inputs</strong> beside the starter. For example, keep <code>Documents/Project inputs</code> and <code>Documents/agentic-portfolio-studio</code> as two separate folders.</li>
+<li>Put the rough text and selected photos, sketches, screenshots, notes or short clips in <strong>Project inputs</strong>. Keep originals outside the starter, including its web media folders.</li>
+<li>Tell Codex the folder’s location and which items it may read and use. It may ask for permission to read that folder. Grant only the access needed. You can point to individual files or paste approved text instead.</li>
+<li>Send as many batches as you like. Say who took a photo, who made the work and which details are off limits. For a text-only page, say “Use just the words for now.”</li>
+</ol>
+<div class="sample text"><div class="label"><strong>In Codex · Choose images and write captions</strong></div><pre tabindex="0"><code>When I finish sending material, choose the smallest set of cleared images that explains the work. Tell me which one should lead and why. Describe what’s visible in the alternative text. Use each caption to tell me something the picture can’t. Leave out anything you can’t open or don’t have permission to use.</code></pre></div>
+<p>You’ll get the image choices and captions with the draft, after you finish sending materials.</p>
+<h3 id="give-the-signal">Give the signal</h3>
+<ol>
+<li>Send <strong>That’s everything</strong> as a new message in Codex. A line in a file doesn’t give that signal.</li>
+<li>If Codex asks a question, a short answer works. “I designed the lettering. Jo printed the cards. We never counted visitors.” It’s also fine to say you don’t know.</li>
+<li>Look for a saved draft, a Studio link, a short explanation of the image order and any facts still in doubt. If the old preview is running, ask Codex to restart it after writing the files.</li>
+</ol>
+<h3 id="a-small-example">A small example</h3>
+<p><strong>Fictional voice memo</strong></p>
+<blockquote>
+<p>“So the door was, um, always propped open. Which meant my sign was facing the wall. I tried a strip on the floor instead. I cut the letters from the same blue tape we used for the stalls.”</p>
+</blockquote>
+<p><strong>Photo description</strong> — Blue tape spells “MARKET” on the floor across a doorway.</p>
+<p><strong>Draft title</strong> — A sign under your feet</p>
+<p><strong>Opening paragraph</strong> — With the door propped open, my market sign faced the wall. So I cut letters from blue tape and put the sign on the floor.</p>
+<p><strong>Caption</strong> — The tape came from the same roll we used to mark the stalls.</p>
+<p><strong>Alternative text</strong> — Blue tape letters spell MARKET across the floor of an open doorway.</p>
+<p><strong>Left out</strong> — The draft makes no claim about how many more people found the market. The speaker didn’t say.</p>
+<h3 id="review-before-you-decide">Review before you decide</h3>
+<ol>
+<li>Open <strong>Projects</strong> in Studio and select your new title. Choose <strong>Preview</strong> and <strong>Full project details</strong> to read the story on the card when a story is present.</li>
+<li>Check who did what, the spelling of each name and whether you’re allowed to show every image. Check each caption against the photo. Ask Codex to remove any statement you can’t support.</li>
+<li>Switch between <strong>Desktop</strong> and <strong>Mobile</strong>. Follow <a href="#3-refine-it-in-studio">the Studio steps</a> for changes. Save before you ask Codex to edit the same files.</li>
+<li>Leave the project on <strong>Private draft</strong> until you choose otherwise. You can share a rendered preview privately for feedback. A public GitHub repository would expose draft files too.</li>
+</ol>
+<p>If you only get an outline, ask Codex to write the actual draft in the open folder and show you the running Studio link. If Studio still shows the old title, save any changes you want to keep before you restart the preview.</p>
+<p>The first untouched draft lives in <code>sites/personal/src/portfolio/projects/untitled/</code>. Its title can change without changing the folder name. If that project already contains work, Codex should add a new folder and keep the existing order.</p>
+<div class="sample text"><div class="label"><strong>In Codex · Start a second project</strong></div><pre tabindex="0"><code>Read AGENTS.md and docs/FIRST-PROJECT.md. Make a separate draft with a new folder and address. Keep every existing project and its position. Append this one at the end. Tell me where to put the next batch of materials and wait for “That’s everything” before drafting. Leave it unpublished.</code></pre></div>
+<p>Look for both titles under <strong>Projects</strong> after the second draft is built. If the first one is missing, stop before saving. Ask Codex to check both project folders and their order.</p>
+<p class="next"><a href="#3-refine-it-in-studio">Next · Refine the draft</a> · <a href="#contents">Contents</a></p>
+<h2 id="3-refine-it-in-studio" class="chapter"><span class="number">3</span> Refine it in Studio</h2>
+<p>Use the Studio tab from chapter 1. You’ll keep one small edit, close the tab and find the change again. Leave any public sharing for later.</p>
+<h3 id="save-one-change-and-come-back">Save one change and come back</h3>
+<ol>
+<li>Choose <strong>Projects</strong> and select the title of your draft if its row is closed.</li>
+<li>Under <strong>Copy</strong>, change <strong>Title</strong>. Click outside the box. Look for <strong>Unsaved changes</strong>.</li>
+<li>Choose <strong>Undo</strong> to step back. Choose <strong>Redo</strong> to put your edit back.</li>
+<li>Choose <strong>Save locally</strong> at the top. Wait for <strong>Saved locally</strong>. This saves supported changes across <em>all</em> projects and the opening to the folder on this computer.</li>
+<li>Close the Studio tab. Stop the preview with <strong>Ctrl+C</strong> in its terminal. If Codex started the preview, ask it to stop it.</li>
+<li>Reopen the same project folder tomorrow. Ask Codex to start the preview again, or run <code>npm run dev</code> from that folder. Open the new Studio link.</li>
+</ol>
+<p class="check"><strong>You should see</strong> your edited title. <strong>Reset</strong> asks before it discards unsaved edits across the workspace. Cancel to keep working. Confirm to return to the last version the server loaded or saved. Reset won’t erase an edit already saved to disk.</p>
+<blockquote>
+<p><strong>If saving fails, keep the tab open.</strong> Copy the changed wording somewhere private and note the settings. A newer save in another tab or a file change by Codex can make this tab out of date. Open a fresh tab to compare. After direct file edits, restart the server first. Reapply only the changes you still need. If a save stays stuck or a build reports an interrupted save, keep the hidden folder named <code>.portfolio-save-local</code>. Ask Codex to compare its backups with your files before changing anything.</p>
+</blockquote>
+<h3 id="what-survives-closing-the-window">What survives closing the window?</h3>
+<figure><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHJvbGU9ImltZyIgYXJpYS1sYWJlbGxlZGJ5PSJ0aXRsZSBkZXNjIiB2aWV3Qm94PSIwIDAgNDYwIDMxNSIgd2lkdGg9IjYyMCIgaGVpZ2h0PSI0MjUiPgogIDx0aXRsZSBpZD0idGl0bGUiPldoYXQgc3Vydml2ZXMgY2xvc2luZyB0aGUgd2luZG93PzwvdGl0bGU+CiAgPGRlc2MgaWQ9ImRlc2MiPlVuc2F2ZWQgZWRpdHMgYXJlIHRlbXBvcmFyeS4gUmVvcGVuIHNhdmVkIGZpbGVzIGluIFN0dWRpbywgYSBwdXNoZWQgdmVyc2lvbiBpbiBHaXRIdWIgb3IgYSBkZXBsb3llZCBwYWdlIGF0IGl0cyBwdWJsaWMgYWRkcmVzcy4gQSBwcmV2aWV3IGRvd25sb2FkIGlzIGEgcmVuZGVyZWQgY29weS48L2Rlc2M+CiAgPHJlY3Qgd2lkdGg9IjQ2MCIgaGVpZ2h0PSIzMTUiIHJ4PSIxNiIgZmlsbD0iI2Y2ZjJlOSIvPgogIDxnIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxOSIgZmlsbD0iIzE5M2I0MCI+CiAgICA8cmVjdCB4PSIxMCIgeT0iMTAiIHdpZHRoPSI0NDAiIGhlaWdodD0iNTMiIHJ4PSIxMCIgZmlsbD0iI2ZmZiIvPgogICAgPGNpcmNsZSBjeD0iMzMiIGN5PSIzNiIgcj0iMTIuNSIgZmlsbD0iIzk2M2MyNiIvPgogICAgPHRleHQgeD0iMzMiIHk9IjQyLjUiIGZvbnQtd2VpZ2h0PSI3MDAiIGZvbnQtc2l6ZT0iMTgiIGZpbGw9IiNmZmYiPjE8L3RleHQ+CiAgICA8dGV4dCB4PSIxMTciIHk9IjQzIiBmb250LXdlaWdodD0iNzAwIiBmb250LXNpemU9IjE5IiBmaWxsPSIjMTkzYjQwIj5TdHVkaW8gdGFiPC90ZXh0PgogICAgPHBhdGggZD0iTTE4OSAzNmgyNG0tNyAtNiA3IDYgLTcgNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTE2MDViIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgPHRleHQgeD0iMzMzIiB5PSI0MyIgZm9udC13ZWlnaHQ9IjQwMCIgZm9udC1zaXplPSIxOSIgZmlsbD0iIzk2M2MyNiI+U2F2ZSBiZWZvcmUgY2xvc2luZzwvdGV4dD4KICAgIDxyZWN0IHg9IjEwIiB5PSI3MCIgd2lkdGg9IjQ0MCIgaGVpZ2h0PSI1MyIgcng9IjEwIiBmaWxsPSIjZDNlOWUxIi8+CiAgICA8Y2lyY2xlIGN4PSIzMyIgY3k9Ijk2IiByPSIxMi41IiBmaWxsPSIjMTE2MDViIi8+CiAgICA8dGV4dCB4PSIzMyIgeT0iMTAyLjUiIGZvbnQtd2VpZ2h0PSI3MDAiIGZvbnQtc2l6ZT0iMTgiIGZpbGw9IiNmZmYiPjI8L3RleHQ+CiAgICA8dGV4dCB4PSIxMTciIHk9IjEwMyIgZm9udC13ZWlnaHQ9IjcwMCIgZm9udC1zaXplPSIxOSIgZmlsbD0iIzE5M2I0MCI+TG9jYWwgZm9sZGVyPC90ZXh0PgogICAgPHBhdGggZD0iTTE4OSA5NmgyNG0tNyAtNiA3IDYgLTcgNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTE2MDViIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgPHRleHQgeD0iMzMzIiB5PSIxMDMiIGZvbnQtd2VpZ2h0PSI0MDAiIGZvbnQtc2l6ZT0iMTkiIGZpbGw9IiMxOTNiNDAiPlJlb3BlbiBpbiBTdHVkaW88L3RleHQ+CiAgICA8cmVjdCB4PSIxMCIgeT0iMTMwIiB3aWR0aD0iNDQwIiBoZWlnaHQ9IjUzIiByeD0iMTAiIGZpbGw9IiNmZmYiLz4KICAgIDxjaXJjbGUgY3g9IjMzIiBjeT0iMTU2IiByPSIxMi41IiBmaWxsPSIjMTE2MDViIi8+CiAgICA8dGV4dCB4PSIzMyIgeT0iMTYyLjUiIGZvbnQtd2VpZ2h0PSI3MDAiIGZvbnQtc2l6ZT0iMTgiIGZpbGw9IiNmZmYiPjM8L3RleHQ+CiAgICA8dGV4dCB4PSIxMTciIHk9IjE2MyIgZm9udC13ZWlnaHQ9IjcwMCIgZm9udC1zaXplPSIxOSIgZmlsbD0iIzE5M2I0MCI+R2l0SHViPC90ZXh0PgogICAgPHBhdGggZD0iTTE4OSAxNTZoMjRtLTcgLTYgNyA2IC03IDYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzExNjA1YiIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICAgIDx0ZXh0IHg9IjMzMyIgeT0iMTYzIiBmb250LXdlaWdodD0iNDAwIiBmb250LXNpemU9IjE5IiBmaWxsPSIjMTkzYjQwIj5GaW5kIGEgc2VudCB2ZXJzaW9uPC90ZXh0PgogICAgPHJlY3QgeD0iMTAiIHk9IjE5MCIgd2lkdGg9IjQ0MCIgaGVpZ2h0PSI1MyIgcng9IjEwIiBmaWxsPSIjZjllOGNjIi8+CiAgICA8Y2lyY2xlIGN4PSIzMyIgY3k9IjIxNiIgcj0iMTIuNSIgZmlsbD0iIzExNjA1YiIvPgogICAgPHRleHQgeD0iMzMiIHk9IjIyMi41IiBmb250LXdlaWdodD0iNzAwIiBmb250LXNpemU9IjE4IiBmaWxsPSIjZmZmIj40PC90ZXh0PgogICAgPHRleHQgeD0iMTE3IiB5PSIyMjMiIGZvbnQtd2VpZ2h0PSI3MDAiIGZvbnQtc2l6ZT0iMTkiIGZpbGw9IiMxOTNiNDAiPkxpdmUgc2l0ZTwvdGV4dD4KICAgIDxwYXRoIGQ9Ik0xODkgMjE2aDI0bS03IC02IDcgNiAtNyA2IiBmaWxsPSJub25lIiBzdHJva2U9IiMxMTYwNWIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgICA8dGV4dCB4PSIzMzMiIHk9IjIyMyIgZm9udC13ZWlnaHQ9IjQwMCIgZm9udC1zaXplPSIxOSIgZmlsbD0iIzE5M2I0MCI+VmlzaXQgaXRzIGFkZHJlc3M8L3RleHQ+CiAgICA8cGF0aCBkPSJNNDEgMjYwdjIzbS03IC03IDcgNyA3IC03bS0yMCA2djloMjZ2LTkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzE5M2I0MCIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICAgIDx0ZXh0IHg9IjI1NCIgeT0iMjcyIiBmb250LXdlaWdodD0iNzAwIiBmb250LXNpemU9IjE5IiBmaWxsPSIjMTkzYjQwIj5Eb3dubG9hZCBQcmV2aWV3PC90ZXh0PgogICAgPHRleHQgeD0iMjU0IiB5PSIyOTgiIGZvbnQtd2VpZ2h0PSI0MDAiIGZvbnQtc2l6ZT0iMTgiIGZpbGw9IiMxOTNiNDAiPk9wZW4gYSByZW5kZXJlZCBjb3B5LiBFZGl0cyBzdGF5IHNlcGFyYXRlLjwvdGV4dD4KICA8L2c+Cjwvc3ZnPg==" alt="Four places to look. Unsaved edits disappear. Reopen saved files in Studio, pushed versions in GitHub and deployed pages at the site address."></figure>
+<table>
+<thead>
+<tr>
+<th>Where</th>
+<th>How to get back</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-label="Where">Unsaved tab</td>
+<td data-label="How to get back">Keep it open. Save before closing or refreshing.</td>
+</tr>
+<tr>
+<td data-label="Where">Editable folder</td>
+<td data-label="How to get back">Start the preview there and open Studio. Keep a private backup of the folder.</td>
+</tr>
+<tr>
+<td data-label="Where">Version sent to GitHub</td>
+<td data-label="How to get back">Open the repository and check the commit history. Unsaved work and later local changes aren’t there.</td>
+</tr>
+<tr>
+<td data-label="Where">Public deployment</td>
+<td data-label="How to get back">Open the address from Cloudflare. It shows the deployed build.</td>
+</tr>
+<tr>
+<td data-label="Where">Downloaded preview</td>
+<td data-label="How to get back">Open the HTML file, or extract the ZIP and open <code>index.html</code>. This is a rendered copy. You cannot restore editing from it.</td>
+</tr>
+</tbody></table>
+<p><strong>Download Preview</strong> uses current changes even before you save. Select <strong>Current project</strong> for one HTML file, or <strong>Entire portfolio</strong> for a ZIP with its media. The portfolio ZIP can include drafts. Check it before sharing. For a large file, choose the ZIP.</p>
+<h3 id="work-with-photos">Work with photos</h3>
+<p>Use images you have permission to keep in the project. Try a JPEG smaller than 20 MB. Keep private originals elsewhere.</p>
+<ol>
+<li>Open <strong>Gallery</strong> and choose <strong>+ Add photos</strong>. Select one or more images.</li>
+<li>Select a thumbnail under <strong>Full Gallery</strong>. Open <strong>Caption and alternative text</strong>. Fill in <strong>Alternative text</strong> for every new photo before saving or downloading. Describe the visible information someone would miss.</li>
+<li>Put the reason the image matters in <strong>Caption (optional)</strong>. Check <strong>Show captions on website</strong> if you want to display them.</li>
+<li>Under <strong>Move in gallery</strong>, use <strong>Earlier</strong> or <strong>Later</strong>. The star adds a photo to <strong>Featured slideshow</strong> on the card. Use <strong>Move in slideshow</strong> to change that order separately.</li>
+<li>Under <strong>Crop and mobile image</strong>, adjust <strong>Crop position</strong> or choose a different <strong>Mobile image</strong>. Switch <strong>Desktop</strong> and <strong>Mobile</strong> over the preview to check faces, text and edges.</li>
+<li>To replace a photo in one spot, choose <strong>Edit</strong> above the preview. Click the displayed photo, choose another in <strong>Replace photograph</strong>, review its description and caption, then choose <strong>Use photograph</strong>. The other placements can keep their own images.</li>
+<li>Close any expanded photo panel with <strong>Done</strong>. Choose <strong>Save locally</strong>. Reopen the project to confirm.</li>
+</ol>
+<p>Studio saves selected, prepared JPEG copies under the project’s <code>assets/web/</code>. Removing a photo from the gallery can leave the file on disk. Review unused images before sending files to GitHub.</p>
+<p><strong>Opening video</strong> imports are temporary. Download a preview if needed. Choose <strong>Opening</strong> → <strong>Opening video</strong> → <strong>Discard video preview</strong> before saving other edits. For a lasting video, ask Codex to place a cleared web MP4 and matching poster in the opening’s assets and update the source.</p>
+<h3 id="edit-words-and-layout">Edit words and layout</h3>
+<ol>
+<li>Choose <strong>Preview</strong> to use links and open <strong>Full project details</strong>. Choose <strong>Edit</strong> to click a supported story paragraph. Change the text and choose <strong>Done</strong>. If an item won’t open, ask Codex to edit it in the source.</li>
+<li>Use <strong>Spacing</strong> to adjust the card for the selected device. Use <strong>Align</strong> to move a supported element. Switch views and check nearby text for overlap.</li>
+<li>Use <strong>Chapters</strong> to reorder existing sections. Drag project rows or use the arrow buttons to change project order. <strong>Save locally</strong> before switching to file edits.</li>
+</ol>
+<div class="sample text"><div class="label"><strong>In ChatGPT · Try a smaller wording change</strong></div><pre tabindex="0"><code>Give me two shorter versions of the paragraph I paste next. Keep my voice and every credit. Don’t add results or turn an intention into a claim. Tell me if a shorter version loses a detail.</code></pre></div>
+<p>Paste only cleared text. Choose a version, then apply it in Studio or use the next request.</p>
+<div class="sample text"><div class="label"><strong>In Codex · Apply the wording I picked</strong></div><pre tabindex="0"><code>I’ll paste the current passage and my approved replacement next. Find that one passage in this draft, including any Studio overrides. Change only that text, keep its editing key, and check both layouts. Tell me which file changed and show me how to review it locally.</code></pre></div>
+<p>Look for the new words in the same section on both screen sizes. If there’s more than one match, point Codex to the exact project and paragraph.</p>
+<div class="sample text"><div class="label"><strong>In Codex · Change one section</strong></div><pre tabindex="0"><code>In the draft’s first story section, place the process photo beside the explanation on desktop and below it on a phone. Keep the existing type and colors, preserve editing keys and leave other projects alone. Check the actual result in Studio. Keep the draft unpublished.</code></pre></div>
+<p>Check that the photo sits alongside the words on desktop and below them on a phone. If the text gets cramped, ask Codex to put the picture below it on both screens.</p>
+<p>Ask Codex for new sections, new projects and structural changes. It can also compare corrections you accept over time. The creative guides start without learned preferences. With a ZIP, you can tell it which corrections to remember without using Git. Leave private details out of those guides.</p>
+<h3 id="decide-when-it-belongs-on-the-site">Decide when it belongs on the site</h3>
+<div class="sample text"><div class="label"><strong>In Codex · Check readiness without changing it</strong></div><pre tabindex="0"><code>Review this draft as a first-time visitor. Check the story, title, description, credits, image permissions, alternative text, featured images and highlights. Check the desktop and phone layouts. List missing facts, media or approvals. Don’t invent filler, change status, send files or publish.</code></pre></div>
+<p>Use the list Codex returns to check gaps. A ready project needs a title, a subtitle (called <code>description</code> in the files), a gallery with alternative text, three to eight complete highlights and a story file. If you set a featured list, include at least one photograph.</p>
+<p>In <strong>What&#39;s cool</strong>, choose <strong>+ Add highlight</strong>. Write one point in <strong>Lead line</strong> and explain it in <strong>Explanation</strong>. If the story only supports one or two points, or you’re waiting for a photo, keep the draft. You can still edit it and download a preview.</p>
+<p>Read the actual story. A successful check can’t establish truth or permission.</p>
+<ol>
+<li>When you approve it, open <strong>Copy</strong> → <strong>Project status</strong> and choose <strong>Ready</strong>. Leave <strong>Hide project from website</strong> unchecked.</li>
+<li>Choose <strong>Save locally</strong>. Refresh the Portfolio tab. Check the card, <strong>Full project details</strong> and the separate page, usually <code>/untitled/</code> for the first project. This is still a local preview.</li>
+<li>To take it out of the next build, check <strong>Hide project from website</strong> and save, or return it to <strong>Private draft</strong>. An already live page stays live until you deploy the updated build. Earlier commits, shared previews and older deployments may still contain the material.</li>
+</ol>
+<p class="next"><a href="#4-keep-a-copy-on-github">Next · Keep a version on GitHub</a> · <a href="#contents">Contents</a></p>
+<h2 id="4-keep-a-copy-on-github" class="chapter"><span class="number">4</span> Keep a copy on GitHub</h2>
+<p>This optional step sends selected files to your GitHub account. You’ll use <a href="https://desktop.github.com/">GitHub Desktop</a> so you can see every file before sending it. If you just want to work locally, <a href="#6-make-changes-later">skip to the maintenance checklist</a>.</p>
+<p>A <strong>repository</strong> is a folder with version history. A <strong>commit</strong> records a snapshot on your computer. A <strong>push</strong> sends recorded commits to GitHub. Sending a private copy still shares the files with that service.</p>
+<h3 id="check-before-you-send">Check before you send</h3>
+<p>Save your edits and stop the preview. Anyone who can read the repository can read drafts, prepared media and the learning guides. Check the public name and email you want on commits. Keep the original MIT notice with the code and check permissions for your own work.</p>
+<div class="sample text"><div class="label"><strong>In Codex · Review only</strong></div><pre tabindex="0"><code>Show me the files this folder would send to a new GitHub repository, including hidden files, drafts, unused media and earlier commits if any. Flag private material, credentials, identifying metadata, missing permissions or license placeholders without echoing private content. Compare that list with the public dist folder. Tell me what I should leave out. Don’t stage, commit, push, delete or contact a service.</code></pre></div>
+<p>Expect two lists. The repository may include source files that won’t appear in the built website. If the public folder is missing, ask Codex to run <code>npm run build</code> and repeat the comparison.</p>
+<h3 id="make-a-new-personal-copy-from-the-zip">Make a new personal copy from the ZIP</h3>
+<ol>
+<li>Create a <a href="https://github.com/signup">GitHub account</a> if needed. Install GitHub Desktop and sign in. Check your Git name and email in the app’s Git settings.</li>
+<li>In GitHub Desktop choose <strong>File</strong> → <strong>New Repository</strong> or the welcome option to create a new repository on your hard drive. Give it an unused name such as <code>my-portfolio</code>. Choose a private local parent folder. Desktop creates a new folder inside it.</li>
+<li>Leave the optional README, ignore rules and license additions off. Choose <strong>Create Repository</strong>. A <em>branch</em> is a line of versions. Check <strong>Current branch</strong> is <code>main</code>. If another branch name appears, settle that name before using the settings in chapter 5.</li>
+<li>Copy the reviewed files from the starter <strong>into</strong> this new folder. Put <code>package.json</code> directly inside it. Include <code>package-lock.json</code>, <code>.gitignore</code>, the root guides and license, and the <code>docs</code>, <code>scripts</code>, <code>sites</code>, <code>tests</code> and <code>workers</code> folders. On a Mac, <strong>Command+Shift+.</strong> reveals hidden files. On Windows, turn on <strong>View</strong> → <strong>Show</strong> → <strong>Hidden items</strong>.</li>
+<li>Leave out <code>.git</code>, <code>node_modules</code>, <code>dist</code>, <code>.env</code> files, <code>.portfolio-save-local</code>, other recovery folders, ZIPs, private inputs and originals. Keep the new folder’s own Git data intact. If anything is uncertain, pause and repeat the review in that folder.</li>
+<li>Use this <strong>new folder</strong> for future edits. Open a <a href="#start-without-codex">new terminal here</a>. Run <code>npm ci</code>, then <code>npm test</code> and <code>npm run build</code>. Start the preview with <code>npm run dev</code>. Confirm your work opens from this copy before storing the old one as a backup.</li>
+</ol>
+<p>Already working in your own independent repository with history? Open it in GitHub Desktop. Check the account and folder, then use the update steps below. Avoid a second nested repository.</p>
+<h3 id="send-the-first-reviewed-version">Send the first reviewed version</h3>
+<ol>
+<li>Open <strong>Changes</strong> in GitHub Desktop. Select each filename to inspect it. Check only what you intend to include. If a file contains anything sensitive, stop and keep it out of the folder. Don’t rely on ignoring it after a commit.</li>
+<li>Type a short <strong>Summary</strong>, such as “Add the reviewed portfolio files”. Select <strong>Commit to main</strong>. Check <strong>History</strong> for the snapshot. All local commits in this branch can be sent together.</li>
+<li>Choose <strong>Publish repository</strong>. Check the destination account and name. Leave <strong>Keep this code private</strong> checked. Unchecking it allows others to read the source. Confirm <strong>Publish repository</strong> only when you’re ready to send it.</li>
+<li>Open the repository on GitHub in a browser. Match the account and repository in the address, the private label, branch, latest message and file list. Open a file you changed to check its contents.</li>
+</ol>
+<p class="check"><strong>You should see</strong> your chosen files on GitHub. Nothing in this starter deploys by itself. The next chapter connects a website builder. See <a href="https://docs.github.com/en/desktop/getting-started-with-github-desktop/creating-your-first-repository-using-github-desktop">GitHub’s illustrated Desktop walkthrough</a>.</p>
+<h3 id="edit-from-a-chat-without-a-local-folder">Edit from a chat without a local folder</h3>
+<p>Once the reviewed files are on GitHub, <strong>GitHub can be your working copy</strong>. You can ask for a caption change from another computer, review it online and update the site without opening a terminal. Keep a private backup and your originals. Verify every change you need has reached GitHub before setting a local folder aside.</p>
+<figure><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHJvbGU9ImltZyIgYXJpYS1sYWJlbGxlZGJ5PSJ0aXRsZSBkZXNjIiB2aWV3Qm94PSIwIDAgNDYwIDI4MCIgd2lkdGg9IjYyMCIgaGVpZ2h0PSIzNzciPgogIDx0aXRsZSBpZD0idGl0bGUiPllvdXIgbmV4dCBlZGl0IGZyb20gYSBjb252ZXJzYXRpb248L3RpdGxlPgogIDxkZXNjIGlkPSJkZXNjIj5PcGVuIHRoZSBsYXRlc3QgR2l0SHViIHZlcnNpb24gaW4gYSBjb25uZWN0ZWQgQUkgdG9vbC4gQXNrIGZvciBhbiBlZGl0IG9uIGEgc2VwYXJhdGUgYnJhbmNoLiBSZWFkIHRoZSBwcm9wb3NlZCBjaGFuZ2VzLiBNZXJnaW5nIHVwZGF0ZXMgbWFpbiBhbmQgbWF5IHRyaWdnZXIgYSBsaXZlIGJ1aWxkLjwvZGVzYz4KICA8cmVjdCB3aWR0aD0iNDYwIiBoZWlnaHQ9IjI4MCIgcng9IjE2IiBmaWxsPSIjZjZmMmU5Ii8+CiAgPGcgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE5IiBmaWxsPSIjMTkzYjQwIj4KICAgIDxyZWN0IHg9IjEwIiB5PSIxMCIgd2lkdGg9IjQ0MCIgaGVpZ2h0PSI1NyIgcng9IjEwIiBmaWxsPSJ3aGl0ZSIvPgogICAgPGNpcmNsZSBjeD0iMzQiIGN5PSIzOSIgcj0iMTIuNSIgZmlsbD0iIzExNjA1YiIvPgogICAgPHRleHQgeD0iMzQiIHk9IjQ1LjUiIGZvbnQtd2VpZ2h0PSI3MDAiIGZvbnQtc2l6ZT0iMTgiIGZpbGw9IiNmZmYiPjE8L3RleHQ+CiAgICA8cGF0aCBkPSJNNjUgMjJIMTAxVjQ1SDgzTDc0IDUyVjQ1SDY1WiIgZmlsbD0iI2ZmZGI5MSIgc3Ryb2tlPSIjMTkzYjQwIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgPHBhdGggZD0iTTc1IDMxSDkyTTc1IDM3SDg3IiBmaWxsPSJub25lIiBzdHJva2U9IiMxMTYwNWIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgICA8dGV4dCB4PSIyNzgiIHk9IjM0IiBmb250LXdlaWdodD0iNzAwIiBmb250LXNpemU9IjIwIiBmaWxsPSIjMTkzYjQwIj5DaGF0R1BUIG9yIENvZGV4PC90ZXh0PgogICAgPHRleHQgeD0iMjc4IiB5PSI1NiIgZm9udC13ZWlnaHQ9IjQwMCIgZm9udC1zaXplPSIxOCIgZmlsbD0iIzE5M2I0MCI+UmVhZCB0aGUgbGF0ZXN0IEdpdEh1YiBmaWxlczwvdGV4dD4KICAgIDxwYXRoIGQ9Ik0yMjcgNzB2MjJtLTYgLTYgNiA2IDYgLTYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzExNjA1YiIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICAgIDxyZWN0IHg9IjEwIiB5PSI5NiIgd2lkdGg9IjQ0MCIgaGVpZ2h0PSI1OSIgcng9IjEwIiBmaWxsPSIjZDNlOWUxIi8+CiAgICA8Y2lyY2xlIGN4PSIzNCIgY3k9IjEyNiIgcj0iMTIuNSIgZmlsbD0iIzExNjA1YiIvPgogICAgPHRleHQgeD0iMzQiIHk9IjEzMi41IiBmb250LXdlaWdodD0iNzAwIiBmb250LXNpemU9IjE4IiBmaWxsPSIjZmZmIj4yPC90ZXh0PgogICAgPHBhdGggZD0iTTczIDEwOVYxNDFNNzMgMTM1UTczIDEyMiA5MyAxMjJWMTEyIiBmaWxsPSJub25lIiBzdHJva2U9IiMxOTNiNDAiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgICA8Y2lyY2xlIGN4PSI3MyIgY3k9IjEwOSIgcj0iNCIgZmlsbD0id2hpdGUiIHN0cm9rZT0iIzE5M2I0MCIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgICA8Y2lyY2xlIGN4PSI3MyIgY3k9IjE0MSIgcj0iNCIgZmlsbD0id2hpdGUiIHN0cm9rZT0iIzE5M2I0MCIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgICA8Y2lyY2xlIGN4PSI5MyIgY3k9IjExMiIgcj0iNCIgZmlsbD0id2hpdGUiIHN0cm9rZT0iIzE5M2I0MCIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgICA8dGV4dCB4PSIyNzgiIHk9IjEyMCIgZm9udC13ZWlnaHQ9IjcwMCIgZm9udC1zaXplPSIxOSIgZmlsbD0iIzE5M2I0MCI+RWRpdCBvbiBhIHNlcGFyYXRlIGJyYW5jaDwvdGV4dD4KICAgIDx0ZXh0IHg9IjI3OCIgeT0iMTQzIiBmb250LXdlaWdodD0iNDAwIiBmb250LXNpemU9IjE4IiBmaWxsPSIjMTkzYjQwIj5DaGVjayB0aGUgcGFnZSBhbmQgdGVzdHM8L3RleHQ+CiAgICA8cGF0aCBkPSJNMTIzIDE2MHYzMW0tNiAtNiA2IDYgNiAtNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTE2MDViIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgPHRleHQgeD0iMjc1IiB5PSIxODEiIGZvbnQtd2VpZ2h0PSI0MDAiIGZvbnQtc2l6ZT0iMTgiIGZpbGw9IiMxOTNiNDAiPk9wZW4gYSBwdWxsIHJlcXVlc3Q8L3RleHQ+CiAgICA8cmVjdCB4PSIxMCIgeT0iMTk3IiB3aWR0aD0iMjE1IiBoZWlnaHQ9IjczIiByeD0iMTAiIGZpbGw9IndoaXRlIi8+CiAgICA8Y2lyY2xlIGN4PSIzNCIgY3k9IjIyMCIgcj0iMTIuNSIgZmlsbD0iIzExNjA1YiIvPgogICAgPHRleHQgeD0iMzQiIHk9IjIyNi41IiBmb250LXdlaWdodD0iNzAwIiBmb250LXNpemU9IjE4IiBmaWxsPSIjZmZmIj4zPC90ZXh0PgogICAgPHRleHQgeD0iMTM0IiB5PSIyMjQiIGZvbnQtd2VpZ2h0PSI3MDAiIGZvbnQtc2l6ZT0iMTkiIGZpbGw9IiMxOTNiNDAiPllvdSByZXZpZXc8L3RleHQ+CiAgICA8dGV4dCB4PSIxMTgiIHk9IjI1MyIgZm9udC13ZWlnaHQ9IjQwMCIgZm9udC1zaXplPSIxOSIgZmlsbD0iIzE5M2I0MCI+TWVyZ2UgaW50byBtYWluPC90ZXh0PgogICAgPHBhdGggZD0iTTIzMiAyMzRoMzFtLTcgLTYgNyA2IC03IDYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzExNjA1YiIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICAgIDxyZWN0IHg9IjI3MSIgeT0iMTk3IiB3aWR0aD0iMTc5IiBoZWlnaHQ9IjczIiByeD0iMTAiIGZpbGw9IiNmOWU4Y2MiLz4KICAgIDxjaXJjbGUgY3g9IjI5MSIgY3k9IjIyMCIgcj0iMTIuNSIgZmlsbD0iIzk2M2MyNiIvPgogICAgPHRleHQgeD0iMjkxIiB5PSIyMjYuNSIgZm9udC13ZWlnaHQ9IjcwMCIgZm9udC1zaXplPSIxOCIgZmlsbD0iI2ZmZiI+NDwvdGV4dD4KICAgIDx0ZXh0IHg9IjM3MiIgeT0iMjI1IiBmb250LXdlaWdodD0iNzAwIiBmb250LXNpemU9IjE5IiBmaWxsPSIjMTkzYjQwIj5DbG91ZGZsYXJlPC90ZXh0PgogICAgPHRleHQgeD0iMzYxIiB5PSIyNTMiIGZvbnQtd2VpZ2h0PSI3MDAiIGZvbnQtc2l6ZT0iMTkiIGZpbGw9IiM5NjNjMjYiPkNhbiBnbyBsaXZlPC90ZXh0PgogIDwvZz4KPC9zdmc+" alt="ChatGPT or Codex reads GitHub. A tool with write access proposes a separate change. You review the pull request. Merging into main can trigger a connected Cloudflare build."></figure>
+<h4 id="connect-once">Connect once</h4>
+<ol>
+<li>In ChatGPT open <strong>Settings</strong> → <strong>Plugins</strong> → <strong>GitHub</strong>. Install or connect if prompted. On GitHub, check the account and select only your portfolio repository. <a href="https://help.openai.com/en/articles/11145903-connecting-github-to-chatgpt">OpenAI’s GitHub instructions</a> cover permissions and missing repositories.</li>
+<li>Copy the repository address from GitHub into your chat. Paste the request below and press Enter. Never paste a password or access token.</li>
+</ol>
+<div class="sample text"><div class="label"><strong>In ChatGPT · Check the connection</strong></div><pre tabindex="0"><code>Use GitHub to read the portfolio repository I just linked. Tell me the owner, repository, branch and one project title from the files on main. Can you read files, propose a change on a branch, open a pull request and run checks here? Say which you can do without trying any writes. Change nothing.</code></pre></div>
+<p class="check"><strong>You should see</strong> the same title and repository you see on GitHub. If they differ, stop and check the connection. <a href="https://help.openai.com/en/articles/20001256-plugins-in-chatgpt">Available actions</a> vary. A chat that can read your site may only be able to suggest words.</p>
+<h4 id="make-the-next-edit">Make the next edit</h4>
+<ol>
+<li>If your GitHub plugin supports edits and pull requests, continue in that chat. For changes that need a working project and tests, use <a href="https://developers.openai.com/codex/cloud/">Codex Cloud</a>. On the web or desktop, start a chat and choose <strong>Work in</strong> → <strong>Cloud</strong>. Select an available environment, the workspace where Codex runs. Connect GitHub if asked and select your repository or give Codex its address. If Cloud is missing, check workspace access or use the local route.</li>
+<li>Give the project title, current caption and exact new wording. Paste this request. A <em>pull request</em> is a proposal you can inspect before combining it with <code>main</code>. A <em>merge</em> accepts the changes into that branch.</li>
+</ol>
+<div class="sample text"><div class="label"><strong>In Codex or a connected chat · Prepare a caption edit</strong></div><pre tabindex="0"><code>Start from the latest main in the portfolio repository I named. Read AGENTS.md. Change just the caption I specified, including any Studio override that controls it. Preserve the photo, credits and visibility. Show the exact change. With Node 22, run npm ci if needed, npm test and npm run build. Show desktop and mobile views if possible. Tell me what you couldn’t check. Wait for my review before sending changes to GitHub. Don’t merge or deploy.</code></pre></div>
+<ol start="3">
+<li>Check the proposed words, files and test results. If the chat can only suggest edits, give the approved wording to Codex Cloud. For a new story, use <a href="#2-make-your-first-project">the conversation prompt</a> with cleared text and supported attachments. A cloud task can’t see a folder on your computer. Keep raw inputs out of GitHub.</li>
+<li>When the change is safe to share, ask the tool to open a pull request from a separate branch into <code>main</code>. This sends files to GitHub. <strong>A connected host may already create a public preview of that branch.</strong> Review <a href="https://developers.cloudflare.com/pages/configuration/branch-build-controls/">preview settings</a> before sending the branch. Keep private material out.</li>
+<li>Open the pull request on GitHub. Check the destination is your repository’s <code>main</code>. Inspect <a href="https://docs.github.com/en/pull-requests/how-tos/review-pull-requests/reviewing-proposed-changes-in-a-pull-request"><strong>Files changed</strong></a>, the images and available checks. Ask for corrections in the same task if needed. Leave it open until you’re satisfied.</li>
+<li>When you approve the change and any public rebuild, choose <a href="https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/merging-a-pull-request"><strong>Merge pull request</strong></a> if available and confirm. Check the changed file on <code>main</code>. With <a href="#5-go-live-with-cloudflare">automatic hosting</a> connected, check the deployment and open the live page too.</li>
+</ol>
+<p><strong>Want Studio again?</strong> In GitHub Desktop, choose <a href="https://docs.github.com/en/desktop/adding-and-cloning-repositories/cloning-and-forking-repositories-from-github-desktop"><strong>File</strong> → <strong>Clone Repository</strong></a>. Select your repository and a fresh location. Choose <strong>Clone</strong> to bring the files back. Follow <a href="#1-set-up-your-computer">chapter 1</a> from that folder. Studio’s visual controls and <strong>Save locally</strong> need a running local copy. The GitHub connection works without a hosted Studio.</p>
+<h3 id="send-a-later-update-from-your-computer">Send a later update from your computer</h3>
+<p>Before editing an existing local copy, check for unsaved or unpushed work. Keep it safe. If you have changes in both places, ask Codex to compare them before combining them. For a clean folder, select <code>main</code> in GitHub Desktop, choose <a href="https://docs.github.com/en/desktop/working-with-your-remote-repository-on-github-or-github-enterprise/syncing-your-branch-in-github-desktop"><strong>Fetch origin</strong> and then <strong>Pull origin</strong></a> if updates are available. This brings the latest files from GitHub to your computer. Restart Studio after updating the files.</p>
+<p>After your edits, review <strong>Changes</strong>, enter a summary, select <strong>Commit to main</strong> and review <strong>History</strong>. When you approve all outgoing commits, choose <strong>Push origin</strong>. <a href="https://docs.github.com/en/desktop/making-changes-in-a-branch/committing-and-reviewing-changes-to-your-project-in-github-desktop">GitHub’s commit guide</a> shows the review controls. With automatic hosting connected, this push can make a public change.</p>
+<p>For a mistaken edit in an existing commit, use <strong>History</strong>. Right-click the commit and choose <a href="https://docs.github.com/en/desktop/managing-commits/reverting-a-commit-in-github-desktop"><strong>Revert Changes in Commit</strong></a>. This creates a new correction. Test it before pushing. Reverting leaves history intact. If a secret was exposed, revoke it with its provider immediately and follow <a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository">GitHub’s sensitive-data guidance</a>.</p>
+<p class="next"><a href="#5-go-live-with-cloudflare">Next · Connect hosting</a> · <a href="#contents">Contents</a></p>
+<h2 id="5-go-live-with-cloudflare" class="chapter"><span class="number">5</span> Go live with Cloudflare</h2>
+<p>This optional chapter can put a website on the public internet. Use <strong>Cloudflare Pages</strong> with its GitHub connection. It can read a private repository and serve only the public build. Studio stays on your computer.</p>
+<h3 id="check-what-visitors-will-get">Check what visitors will get</h3>
+<ol>
+<li>Stop the local preview with <strong>Ctrl+C</strong> if it’s running. In your working folder, run the commands below before you connect anything. A <em>build</em> makes a fresh set of pages from your saved files.</li>
+</ol>
+<div class="sample sh"><div class="label"><strong>In Terminal or Command Prompt · Check and build</strong></div><pre tabindex="0"><code>npm test
+npm run build</code></pre></div>
+<ol start="2">
+<li>Open <code>dist</code> in your file manager. Look for <code>index.html</code>, <code>404.html</code>, a folder for each visible ready project and the web media used by those pages. A blank starter has just the two HTML files. The <a href="https://developers.cloudflare.com/pages/configuration/serving-pages/">404 page</a> makes unknown addresses show a missing page.</li>
+<li>Start the preview again with <code>npm run dev</code> and check the Portfolio tab. Review the opening, which can appear even with no ready projects. Check the matching commit on GitHub. Cloudflare reads that version. It cannot see unsent local changes.</li>
+</ol>
+<h3 id="connect-only-your-repository">Connect only your repository</h3>
+<ol>
+<li>Sign in to your own <a href="https://dash.cloudflare.com/">Cloudflare dashboard</a>. Open <strong>Workers &amp; Pages</strong>. Choose <strong>Create application</strong> if prompted.</li>
+<li>Follow the link near the bottom to <strong>Pages</strong>. Choose <strong>Import an existing Git repository</strong>, then <strong>GitHub</strong>. If you see a Worker deployment form, return to the <a href="https://developers.cloudflare.com/pages/get-started/git-integration/">Pages connection steps</a>.</li>
+<li>When asked about GitHub access, choose <a href="https://developers.cloudflare.com/pages/configuration/git-integration/github-integration/"><strong>Only select repositories</strong></a> and grant access to just this repository. Keep existing unrelated permissions unchanged. If you can’t limit access, pause.</li>
+<li>Select your repository and choose <strong>Begin setup</strong>. Check the owner again. Use the following values under the build settings.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-label="Setting">Project name</td>
+<td data-label="Value">A name you’re happy to have in the public address</td>
+</tr>
+<tr>
+<td data-label="Setting">Production branch</td>
+<td data-label="Value"><code>main</code>, the branch you just reviewed</td>
+</tr>
+<tr>
+<td data-label="Setting">Framework preset</td>
+<td data-label="Value">None</td>
+</tr>
+<tr>
+<td data-label="Setting">Root directory</td>
+<td data-label="Value">Leave blank. The repository root contains <code>package.json</code>.</td>
+</tr>
+<tr>
+<td data-label="Setting">Install</td>
+<td data-label="Value">Pages installs dependencies automatically. Keep <code>package-lock.json</code> in GitHub.</td>
+</tr>
+<tr>
+<td data-label="Setting">Build command</td>
+<td data-label="Value"><code>npm run build</code></td>
+</tr>
+<tr>
+<td data-label="Setting">Build output directory</td>
+<td data-label="Value"><code>dist</code></td>
+</tr>
+<tr>
+<td data-label="Setting">Environment variable</td>
+<td data-label="Value">Set <code>NODE_VERSION</code> to <code>22</code>. No secrets are required.</td>
+</tr>
+</tbody></table>
+<p>Check <a href="https://developers.cloudflare.com/pages/configuration/build-configuration/">build directories</a> and <a href="https://developers.cloudflare.com/pages/configuration/build-image/">Node version settings</a> if the form changes. Never set the output to the whole repository or run <code>npm run dev</code> on the host.</p>
+<h3 id="make-the-first-deployment">Make the first deployment</h3>
+<ol>
+<li><strong>This is the public step.</strong> Select <strong>Save and Deploy</strong> only when the listed version may go live. A <em>deployment</em> puts the built pages online.</li>
+<li>Watch the build log. After success, choose <strong>Continue to project</strong>. Match the deployment’s commit to the one you reviewed. Copy the assigned production address, typically <code>your-project.pages.dev</code>.</li>
+<li>Open that address in a private browser window. Check the homepage, a ready project page, a picture and the phone layout. Visit <code>/studio</code>, a draft address and a made-up address. You should see the missing-page response at each.</li>
+<li>Check <strong>Settings</strong> → <strong>Build</strong> → <strong>Branch control</strong>. With automatic production deployments enabled, a push to <code>main</code> starts a rebuild. A successful deployment can replace the live site. Other branches can create <a href="https://developers.cloudflare.com/pages/configuration/preview-deployments/">public preview addresses</a>. Set <a href="https://developers.cloudflare.com/pages/configuration/branch-build-controls/">preview branch control</a> to <strong>None</strong> if you don’t want those builds.</li>
+</ol>
+<p><strong>If the live version is wrong</strong>, find the last known-good production build under <strong>All deployments</strong>, open its three-dot menu and choose <a href="https://developers.cloudflare.com/pages/configuration/rollbacks/"><strong>Rollback to this deployment</strong></a>. Correct the GitHub version before the next automatic build. Review the site again.</p>
+<p>You can add a custom domain later. A hosted editor would need separate authentication, private storage, recovery and deployment checks. This path hosts static pages only. <strong>Publish</strong> stays disabled in your local Studio.</p>
+<p class="next"><a href="#6-make-changes-later">Next · Return to your project</a> · <a href="#contents">Contents</a></p>
+<h2 id="6-make-changes-later" class="chapter"><span class="number">6</span> Make changes later</h2>
+<p><strong>Working from GitHub?</strong> <a href="#edit-from-a-chat-without-a-local-folder">Start a connected chat</a>. Check the latest <code>main</code>, describe the edit, review the proposed files and checks, then merge when ready. Confirm the new version on GitHub and any live deployment. You can skip the local checklist.</p>
+<p><strong>Working in Studio?</strong> <a href="#send-a-later-update-from-your-computer">Bring in any GitHub changes first</a>.</p>
+<p>Start with the same folder you last saved in. If you followed chapter 4, use the repository folder you created there.</p>
+<ol>
+<li>Run <code>npm run dev</code> or ask Codex to start the local preview.</li>
+<li>Edit in Studio and choose <strong>Save locally</strong>. Wait for <strong>Saved locally</strong> before closing the tab. If Codex edits files directly, restart the preview and refresh the browser.</li>
+<li>Check Desktop, Mobile and the Portfolio tab. Stop the preview. Run <code>npm test</code> and <code>npm run build</code>. Review <code>dist</code>.</li>
+<li>If you use GitHub, check <strong>Changes</strong>. Review the project’s <code>project.json</code>, story files and selected <code>assets/web/</code> images. Also check <code>site/site-config.json</code> for order and <code>site/homepage/opening.json</code> for the introduction. Look for anything you don’t want to send.</li>
+<li>Commit the approved changes. Push only when the outgoing versions can be shared and any connected public rebuild may start.</li>
+<li>If hosted, check the latest production deployment, commit and public address. Reopen the exact page you changed.</li>
+</ol>
+<h3 id="if-something-goes-wrong">If something goes wrong</h3>
+<table>
+<thead>
+<tr>
+<th>What happened</th>
+<th>Try this first</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-label="What happened">A command isn’t recognized</td>
+<td data-label="Try this first">Install Node.js 22 with npm. Open a fresh terminal and check both versions.</td>
+</tr>
+<tr>
+<td data-label="What happened">The terminal can’t find <code>package.json</code></td>
+<td data-label="Try this first">Go back to the folder containing that file and <strong>START-HERE.html</strong>.</td>
+</tr>
+<tr>
+<td data-label="What happened">Port 8877 is busy</td>
+<td data-label="Try this first">In the terminal already running this preview, press <strong>Ctrl+C</strong>. Ask Codex to identify any unfamiliar process before stopping it.</td>
+</tr>
+<tr>
+<td data-label="What happened">The homepage is blank</td>
+<td data-label="Try this first">Check <strong>Projects</strong> in Studio. Drafts and hidden projects have no public page. Check the opening separately.</td>
+</tr>
+<tr>
+<td data-label="What happened">A photo is missing</td>
+<td data-label="Try this first">Check the chosen photo, featured star, gallery visibility, filename and capitalization. Confirm the web copy was saved and included in the commit.</td>
+</tr>
+<tr>
+<td data-label="What happened">An edit disappeared</td>
+<td data-label="Try this first">Check which folder you opened. Look for the last local save. An HTML preview can help you retype words but can’t restore the editable project.</td>
+</tr>
+<tr>
+<td data-label="What happened">A tab is stale</td>
+<td data-label="Try this first">Keep it open. Copy unsaved changes, compare the newest saved version in another tab and reapply deliberately.</td>
+</tr>
+<tr>
+<td data-label="What happened">A build failed</td>
+<td data-label="Try this first">Read the first useful error in the <a href="https://developers.cloudflare.com/pages/configuration/debugging-pages/">build log</a>. Check Node, the lockfile, image paths and required project fields.</td>
+</tr>
+<tr>
+<td data-label="What happened">AI changed the words but the site still looks the same</td>
+<td data-label="Try this first">Check for a proposed change that hasn’t been merged. A chat suggestion or cloud task alone leaves <code>main</code> unchanged.</td>
+</tr>
+<tr>
+<td data-label="What happened">The live page hasn’t changed</td>
+<td data-label="Try this first">Compare the local commit, GitHub’s <code>main</code> and the deployed commit. Check automatic builds and the production address before refreshing.</td>
+</tr>
+</tbody></table>
+<div class="sample text"><div class="label"><strong>In Codex · Diagnose a build error</strong></div><pre tabindex="0"><code>I’ll paste the first error from my build with private paths, names and secrets removed. Explain it simply. Inspect this starter, make the smallest local correction that preserves my work, then rerun the checks. Tell me what changed. Don’t push, publish or change any account.</code></pre></div>
+<p>Expect an explanation, a local fix and the result of the new checks. If you still see an error, share the first redacted line from the new run.</p>
+<h3 id="what-was-checked">What was checked</h3>
+<p>This guide was walked through on a Mac with Node.js 22 and Chrome at desktop and phone sizes. The local checks used fictional material, including a text-only story and a project with synthetic images. The offline guide, saving, reopening, preview downloads and public build were checked locally. Provider instructions come from the linked documentation. No live site was deployed for the walkthrough. Windows, physical phones, connected GitHub edits, Codex Cloud, hosted Studio and an independent beginner study remain untested. PDF export is paused.</p>
+<p class="next"><a href="#contents">Return to contents</a> · <a href="#2-make-your-first-project">Start a new conversation</a></p>
+</main></div>
+<script>
+for (const sample of document.querySelectorAll('.sample')) {
+  const label = sample.querySelector('.label');
+  const code = sample.querySelector('code');
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.textContent = 'Copy';
+  button.setAttribute('aria-label', 'Copy ' + label.textContent);
+  const status = document.createElement('span');
+  status.role = 'status';
+  label.append(button, status);
+  let clear;
+  button.addEventListener('click', async () => {
+    clearTimeout(clear);
+    try {
+      await navigator.clipboard.writeText(code.textContent);
+      status.textContent = 'Copied';
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(code);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      status.textContent = 'Text selected. Press ⌘C or Ctrl+C, or tap Copy.';
+    }
+    clear = setTimeout(() => { status.textContent = ''; }, 5000);
+  });
+}
+
+const chapters = document.querySelectorAll('h2.chapter');
+const links = document.querySelectorAll('nav li a');
+function markChapter() {
+  const current = [...chapters].filter(h => h.getBoundingClientRect().top <= innerHeight / 3).at(-1);
+  for (const link of links) {
+    if (current && link.hash === '#' + current.id) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  }
+}
+markChapter();
+addEventListener('scroll', markChapter, { passive: true });
+</script>
+</body>
+</html>

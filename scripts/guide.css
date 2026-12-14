@@ -1,0 +1,106 @@
+:root {
+  color-scheme: light;
+  --ink: #193b40;
+  --teal: #085f58;
+  --rust: #973a23;
+  --tint: #e3f1eb;
+  --rule: #d1dcd4;
+  --paper: #fffdf8;
+  --serif: Georgia, 'Times New Roman', serif;
+  background: var(--paper);
+  color: var(--ink);
+  font: 106.25%/1.58 -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+* { box-sizing: border-box }
+body { margin: 0; border-top: .32rem solid var(--ink) }
+a { color: var(--teal); text-decoration-thickness: .075em; text-underline-offset: .16em }
+a:hover { color: var(--rust) }
+:focus-visible { outline: 3px solid #bd400f; outline-offset: 3px }
+.skip { background: white; padding: .7rem; position: absolute; left: 1rem; top: -10rem }
+.skip:focus { top: 1rem; z-index: 1 }
+.book { display: grid; grid-template-columns: 14rem minmax(0, 41rem); gap: 6%; max-width: 65rem; margin: auto; padding: 0 2rem }
+header { position: sticky; top: 0; max-height: 100vh; overflow: auto; align-self: start; padding: 3.25rem .35rem 1rem }
+.brand { line-height: 1.25; display: flex; align-items: center; gap: .8rem; font: bold 1.15rem var(--serif); color: var(--ink); text-decoration: none }
+.brand span { position: relative; flex: none; display: block; width: 1.45rem; height: 1.72rem; transform: rotate(7deg); border-radius: .15rem; border: 2px solid; background: #f4c26e; box-shadow: -.2rem .15rem var(--ink); margin-left: .22rem }
+.brand span::before { content: ''; position: absolute; inset: 25% 18% auto; height: 15%; border-block: 2px solid }
+nav { font-size: .86rem; margin-top: 2.7rem }
+nav ol { list-style: decimal-leading-zero; padding: .45rem 0 .5rem 1.6rem; margin: .6rem 0; border-block: 1px solid var(--rule) }
+nav li::marker { font-size: .76rem; color: var(--rust); font-weight: 650 }
+nav li a, .help { display: block; padding: .62rem .12rem; color: var(--ink); text-decoration: none; line-height: 1.4 }
+nav a:hover, nav a[aria-current] { color: var(--teal); text-decoration: underline }
+.index { font-size: .74rem; font-weight: 700; text-transform: uppercase; letter-spacing: .13em; text-decoration: none }
+main { padding: 2.75rem 0 6rem; overflow-wrap: anywhere }
+main:focus { outline: 0 }
+h1, h2, h3, h4 { text-wrap: balance; scroll-margin-top: 1.5rem; line-height: 1.15 }
+h1, h2 { font-family: var(--serif); font-weight: 500; letter-spacing: -.034em }
+h1 { font-size: clamp(2.2rem,4.2vw,3.05rem); margin: 0 0 .75rem }
+h1 + p { margin-top: 0; font-size: 1.09rem; line-height: 1.52 }
+h2 { margin: 2rem 0 .85rem; font-size: 1.95rem }
+h2.chapter { display: flex; gap: .6em; align-items: flex-start; font-size: 2.42rem; padding-top: 1.25rem; border-top: 2px solid var(--ink); margin-top: 3rem }
+.number { display: grid; place-items: center; flex-shrink: 0; width: 1.85em; height: 1.85em; font-size: .61em; font-style: italic; background: #fae2bd; color: #84311c; border-radius: 50% }
+h3 { font: 650 1.24rem/1.3 -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; letter-spacing: -.016em; margin: 2.4rem 0 .6rem }
+h4 { font-size: 1.06rem; color: var(--teal); margin: 1.8rem 0 .7rem }
+p { margin: .95rem 0 }
+main ol, main ul { padding-left: 1.42em; margin: 1rem 0 }
+main li { padding-left: .38em; margin: .62em 0 }
+main li::marker { font-weight: bold; color: var(--rust) }
+figure { margin: 1.25rem auto }
+figure img { display: block; width: 100%; height: auto; max-width: 35rem; margin: auto }
+h1 + p + figure img { max-width: 31.5rem }
+.jump, .check, blockquote { padding: .76rem 1rem; background: var(--tint); border-left: 3px solid var(--teal); margin: 1rem 0; font-size: .96rem }
+.jump strong, .check strong { color: var(--teal) }
+blockquote { background: #faf0df; border-color: var(--rust) }
+blockquote p { margin: .15rem 0 }
+.next { font-weight: 600; margin-top: 2rem }
+table { line-height: 1.45; font-size: .93rem; width: 100%; border-collapse: collapse; text-align: left; margin: 1rem 0 }
+th, td { vertical-align: top; padding: .75em .85em; border-bottom: 1px solid var(--rule) }
+th { background: var(--ink); color: white }
+td:first-child { width: 28% }
+td:nth-child(2):not(:last-child) { white-space: nowrap }
+td strong { color: var(--teal) }
+code { font: .91em/1.55 ui-monospace, 'SF Mono', Consolas, monospace; background: #f0ede5; padding: .08em .22em; border-radius: .2rem }
+.sample { border-radius: .65rem; overflow: hidden; margin: 1.2rem 0; border: 1px solid #afc9bf; background: white }
+.label { display: flex; align-items: center; flex-wrap: wrap; gap: .55rem; justify-content: space-between; font-size: .86rem; padding: .6rem .95rem; background: var(--tint) }
+.sh .label { background: #fbe6c3 }
+.label span:empty { display: none }
+button { background: white; color: var(--ink); font: inherit; font-weight: 600; border: 1px solid var(--teal); padding: .35rem .7rem; border-radius: .4rem; cursor: pointer }
+button:hover { background: var(--ink); color: white }
+pre { margin: 0; padding: 1.15rem; white-space: pre-wrap; overflow-wrap: anywhere; font: inherit }
+pre:focus-visible { outline-offset: -4px }
+pre code { padding: 0; background: none }
+.text code { font: inherit }
+.sh pre { background: #132f34; color: #fff }
+.sh pre:focus-visible { outline-color: #ffce7b }
+@media (max-width: 920px) {
+  .book { display: block; max-width: 45rem; padding: 0 clamp(1rem, 5vw, 2rem) }
+  header { padding: 1.2rem .1rem; position: static; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem; overflow: visible; border-bottom: 1px solid var(--rule) }
+  nav { margin: 0 }
+  nav ol, .help { display: none }
+  .brand { font-size: .98rem }
+  .index { letter-spacing: .06em }
+  main { padding-top: 1.55rem }
+}
+@media (max-width: 600px) {
+  h1 + p { font-size: 1rem }
+  h2, h2.chapter { font-size: 1.74rem }
+  h2.chapter { gap: .36em }
+  h3 { font-size: 1.15rem }
+  figure { margin-inline: -.52rem }
+  main li { padding-left: .12em }
+  table, tbody, tr, td { display: block }
+  thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+  tr { border-top: 1px solid #abbcb5; padding: .6rem 0 }
+  td, td:first-child { width: auto; padding: .25rem 0; border: none }
+  td::before { content: attr(data-label) '  '; font-weight: 650; color: var(--rust); margin-right: .35rem }
+  pre { padding: .88rem }
+  .label { padding: .65rem .85rem }
+}
+@media print {
+  :root { font-size: 11pt }
+  .book { display: block; padding: 0 }
+  header, button, .skip { display: none }
+  h2.chapter { break-before: page }
+  h3 { break-after: avoid }
+  .sample, tr, figure { break-inside: avoid }
+  .sh pre, th { color: var(--ink); background: white }
+}

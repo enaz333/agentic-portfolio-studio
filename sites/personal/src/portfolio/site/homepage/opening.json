@@ -1,0 +1,42 @@
+{
+  "title": "",
+  "paragraphs": [
+    ""
+  ],
+  "credentials": [
+    [],
+    []
+  ],
+  "bioPosition": "below",
+  "video": "",
+  "poster": "",
+  "philosophy": {
+    "title": "",
+    "intro": "",
+    "steps": [
+      {
+        "label": "",
+        "text": ""
+      },
+      {
+        "label": "",
+        "text": ""
+      },
+      {
+        "label": "",
+        "text": ""
+      },
+      {
+        "label": "",
+        "text": ""
+      }
+    ],
+    "bridge": "",
+    "photo": "",
+    "alt": ""
+  },
+  "tuning": {
+    "desktop": {},
+    "mobile": {}
+  }
+}

@@ -1,0 +1,12 @@
+/* Print flow styles retained while PDF is paused. */
+@media print {
+  .project[data-print-flow] .project-page:not(.portfolio-cover) {
+    height:auto;min-height:0;aspect-ratio:auto;overflow:visible;break-after:auto;
+    padding:36px 44px;background:var(--end);isolation:auto;
+  }
+  .project[data-print-flow] .ed-story .ed-inner {max-width:none}
+  .project[data-print-flow] .ed-story h2,.project[data-print-flow] .ed-story h3 {break-after:avoid}
+  .project[data-print-flow] .ed-story p {orphans:3;widows:3}
+  .project[data-print-flow] .ed-story figure {break-inside:avoid}
+  .project[data-print-flow] .ed-story img {max-height:420px;object-fit:contain}
+}
