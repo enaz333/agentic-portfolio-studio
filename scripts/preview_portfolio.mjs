@@ -53,18 +53,22 @@ const privateFiles = new Map([
   ['/__studio/video.mjs','lib/video.mjs'],
   ['/__studio/alignment.mjs','lib/alignment.mjs']
 ]);
+// Scope browser recovery to this checkout, even when several use the same port.
+const workspaceId = await digest(root);
 const ASSETS = {
   async fetch(request) {
     const name = privateFiles.get(new URL(request.url).pathname);
     if (!name) return new Response(null,{status:404});
-    return new Response(await readFile(path.join(portfolioRoot,name)), {
+    const bytes=await readFile(path.join(portfolioRoot,name));
+    const body=name.endsWith('.html')?bytes.toString().replace('<html lang="en">','<html lang="en" data-workspace="'+workspaceId+'">'):bytes;
+    return new Response(body, {
       headers:{'Content-Type':name.endsWith('.html') ? 'text/html; charset=utf-8' : 'text/javascript'}
     });
   }
 };
 
 async function snapshot(source,bucket) {
-  const {pages, assets} = publicFiles(source);
+  const {pages, assets} = publicFiles(source,{preview:true});
   for (const [name, asset] of Object.entries(source.assets)) {
     const key = 'local/'+name;
     if (!await bucket.head(key)) await bucket.put(key,await readFile(path.join(portfolioRoot,name)),{sha256:asset.sha256});

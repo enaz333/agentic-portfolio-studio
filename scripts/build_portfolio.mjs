@@ -61,9 +61,9 @@ export async function loadLocal({duringSave=false}={}) {
 
 // Collect media through the renderer. An unselected file or a draft cannot add
 // files to the public tree just by existing inside an assets directory.
-export function publicFiles(source) {
+export function publicFiles(source,{preview=false}={}) {
   const assets = new Map();
-  const pages = renderWebsite(source, model(source), {media(name) {
+  const pages = renderWebsite(source, model(source), {preview,media(name) {
     const item = source.assets[name];
     if (!item || item.key || !sourceAssetPath(name)) throw Error('Missing local web media: ' + name);
     assets.set(item.url.slice(1), name);

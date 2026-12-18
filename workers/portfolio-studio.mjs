@@ -3,7 +3,7 @@ import {publicRegistry} from '../sites/personal/src/portfolio/lib/visual.mjs';
 import {inspectMP4,MAX_VIDEO_BYTES,MAX_POSTER_BYTES} from '../sites/personal/src/portfolio/lib/video.mjs';
 import {withStorageLock,mediaReferences,storagePlan,cleanupStorage,retentionMaintenance} from './portfolio-retention.mjs';
 import {createAccessVerifier} from './studio-auth.mjs';
-import {rangedObject,sanitizeJPEG,uploadedAsset,uploadAssets} from './portfolio-storage.mjs';
+import {rangedObject,sanitizeJPEG,uploadedAsset,uploadAssets,previewAssets} from './portfolio-storage.mjs';
 import {zipResponse} from './portfolio-zip.mjs';
 import {renderer} from '../sites/personal/src/portfolio/lib/render.mjs';
 import {PDF_ENABLED} from '../sites/personal/src/portfolio/lib/features.mjs';
@@ -231,7 +231,7 @@ async function download(env,ctx,data) {
   // Render before constructing the asset inventory, including unsaved gallery changes.
   const home=r.home(m,{includeDrafts:true});
   const entries=[{name:'index.html',body:()=>home}];
-  for(const c of m.projects.filter(c=>c.status!=='archived'&&!c.hidden)) {const html=r.standalone(c);entries.push({name:c.slug+'.html',body:()=>html});}
+  for(const c of m.projects.filter(c=>c.status!=='archived'&&!c.hidden)) {const html=r.standalone(c,m);entries.push({name:c.slug+'.html',body:()=>html});}
   for(const p of used)entries.push({name:'assets/'+p,body:async()=>{const response=await sourceAsset(env,ctx.source,p);return response.body;}});
   entries.push({name:'READ-ME.txt',body:()=>"Open index.html in a browser after extracting this ZIP. It may include unpublished drafts and media. Keep it private.\nThese rendered pages cannot restore editable source. Nothing was saved or published.\n"});
   return zipResponse(entries);
@@ -298,7 +298,16 @@ export function studioHandler(authenticate) {
         const headers=new Headers(response.headers);headers.set('Cache-Control','private, no-store');
         return new Response(request.method==='HEAD'?null:response.body,{status:response.status,headers});
       }
-      let ctx=await context(env);
+      // Local read-only previews use the server's active snapshot. Check the
+      // revision before resolving any newly imported assets from this request.
+      let previewData,ctx;
+      if(local&&path==='/studio/api/preview'){
+        previewData=await readJSON(request);
+        const canonical=await loadSource(env);
+        ctx=canonicalContext({canonical,source:canonical,revision:canonical.revision+':canonical',conflict:false});
+        checkRevision(previewData,ctx);
+        ctx.source=await previewAssets(env,canonical,previewData);
+      }else ctx=await context(env);
       if(request.headers.get('X-Portfolio-Canonical')==='1'||path==='/studio/api/state'&&new URL(request.url).searchParams.get('canonical')==='1')ctx=canonicalContext(ctx);
       if(path==='/studio/api/state'&&request.method==='GET')return reply(await state(ctx,env));
       if(/^\/studio\/view\/[a-z0-9-]+$/.test(path)&&request.method==='GET') {
@@ -315,7 +324,7 @@ export function studioHandler(authenticate) {
         assert(original instanceof Blob&&original.size<=20*1024*1024&&web instanceof Blob&&web.size<=10*1024*1024,'Use an original under 20 MB and a JPEG derivative under 10 MB.');
         return reply(await imageImport(env,ctx,{slug:form.get('slug'),original:new Uint8Array(await original.arrayBuffer()),web:new Uint8Array(await web.arrayBuffer())}));
       }
-      const data=await readJSON(request);assertLease();
+      const data=previewData??await readJSON(request);assertLease();
       // Read-only previews can still use the browser's pinned source after main moves.
       // Publishing and every mutation continue to require the current revision/ETag.
       if(!local&&['/studio/api/preview','/studio/api/download'].includes(path)&&data.revision!==ctx.revision&&/^[a-f0-9]{40}$/.test(data.sourceCommit??'')){

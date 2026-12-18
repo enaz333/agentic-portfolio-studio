@@ -41,7 +41,7 @@ function validateFields(data, before) {
   const o=data.opening;
   assert(o.video===before.opening.video && o.poster===before.opening.poster,
     'Video imports are preview-only. Restore the saved video before saving your other edits.');
-  restrict(o,['title','paragraphs','credentials','bioPosition','philosophy','tuning','elementLayout'],before.opening);
+  restrict(o,['profile','title','paragraphs','credentials','bioPosition','philosophy','tuning','elementLayout'],before.opening);
   restrict(o.philosophy,['title','intro','steps','bridge','alt'],before.opening.philosophy);
   for (const step of o.philosophy.steps) restrict(step,['label','text']);
   for (const column of o.credentials) for (const group of column) {

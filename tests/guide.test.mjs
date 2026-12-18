@@ -30,3 +30,11 @@ test('all handbook jumps have one matching heading and all six chapters are reac
   assert.equal(guide.match(/class="chapter"/g).length, 6);
   for (let i = 1; i <= 6; i++) assert.ok(guide.includes('href="#' + i + '-'));
 });
+
+test('links to the handbook from setup, release and agent instructions work offline', () => {
+  for (const file of ['README.md', 'CHANGELOG.md', 'AGENTS.md', 'docs/FIRST-PROJECT.md']) {
+    for (const [, id] of read(file).matchAll(/\((?:docs\/)?SETUP\.md#([\w-]+)\)/g)) {
+      assert.ok(guide.includes('id="' + id + '"'), file + ' links to missing section ' + id);
+    }
+  }
+});

@@ -6,7 +6,7 @@ Start with [Copy](COPY.md), [Design](DESIGN.md), [Storytelling](STORYTELLING.md)
 
 ## Establish a baseline
 
-The bookmark is the last fully reviewed, accepted commit in **this copy**. A null value means there is no Git baseline yet.
+The bookmark is the last fully reviewed, accepted commit in **this copy**. A null value means there is no Git baseline yet. Skip the Alex Rivera profile, Paper Peaks, Loop Lab and upstream release changes when learning preferences. Only learn from the creator’s own accepted edits and feedback.
 
 - **With history.** Identify the creator’s accepted starting point. If it is the current commit, `git rev-parse HEAD` gives its full ID. Record that ID as the bookmark. Never import lessons from prior history. Keep pending changes separate.
 - **ZIP or no commits.** Leave the bookmark null. With permission, keep a private comparison copy of accepted editable files outside the project. Compare the next accepted version locally, then replace that copy only after review. If no earlier version is available, use direct feedback and establish a baseline now. Start a Git baseline when the creator begins using commits.

@@ -1,0 +1,134 @@
+:root { --name-height: 48px; --name-gutter: clamp(14px, 5vw, 82px); }
+@media (min-width:1151px) { :root { --name-height:clamp(48px, 4.472vw, 65px); } }
+html:has(.name-banner) { scroll-padding-top: calc(var(--name-height) + 8px); }
+html:has(.name-banner) .project-shelf { scroll-margin-top: 0; }
+html:has(.name-banner) #about-heading { transform-origin: left top; }
+html:not(.name-pinned) .name-banner { pointer-events: none; }
+html:not(.name-pinned) .name-banner .name-home,
+html:not(.name-pinned) .name-banner::before { visibility: hidden; }
+.name-banner, .name-banner * { box-sizing: border-box; }
+.name-banner {
+  position: fixed; inset: 0 0 auto; height: var(--name-height); z-index: 16;
+  font-family: Arial, Helvetica, sans-serif; color: #111; isolation: isolate;
+}
+.name-banner [hidden] { display:none !important; }
+.name-banner::before {
+  content: ''; position: absolute; inset: 0; z-index: -1;
+  opacity:var(--name-paper,1); background: white; border-bottom: 1px solid #dce2de;
+}
+.name-banner .name-home {
+  position: absolute; inset: 0 auto auto var(--name-gutter); height:var(--name-row,var(--name-height)); display: flex; align-items:center;
+  padding: 0; border: 0; font: 750 clamp(20px,2.1vw,32px)/1.04 Arial, Helvetica, sans-serif;
+  letter-spacing: -.045em; color: inherit; background: transparent; text-decoration:none;
+  white-space: pre; overflow: hidden; cursor: pointer;
+}
+/* Keep the actions in the first row while the greeting moves into place. */
+.name-actions {
+  position:absolute; top:0; right:var(--name-gutter); height:var(--name-row,var(--name-height));
+  display:flex; align-items:center; gap:10px; color:#000; pointer-events:auto;
+}
+.name-actions .name-contact, .project-picker > summary {
+  display:flex; align-items:center; justify-content:center; gap:7px; min-height:44px;
+  padding:0 6px; border:0; background:transparent; color:inherit; list-style:none;
+  font:600 13px/1 Arial,Helvetica,sans-serif; text-underline-offset:4px; cursor:pointer;
+}
+.project-picker > summary::-webkit-details-marker { display:none; }
+.project-picker > summary::after {
+  content:""; width:6px; height:6px; border:solid currentColor; border-width:0 1.5px 1.5px 0;
+  transform:translateY(-1.5px) rotate(45deg);
+}
+.project-picker[open] > summary::after { transform:translateY(1.5px) rotate(225deg); }
+.name-actions :is(.name-contact,summary):is(:hover,:focus-visible) { text-decoration:underline; }
+.name-actions::before {
+  content:""; position:absolute; z-index:-1; pointer-events:none;
+  inset:0 calc(-1 * var(--name-gutter)) -22px -8px;
+  background:linear-gradient(#f7faf9 calc(100% - 32px),transparent);
+  mask-image:linear-gradient(to right,transparent,#000 8px);
+}
+@media(min-width:761px) {
+  .name-actions::before {
+    left:-86px;
+    mask-image:linear-gradient(to right,transparent,#000 82px);
+  }
+}
+.name-pinned .name-actions::before { bottom:1px; background:white; }
+.over-video .name-actions::before { display:none; }
+.project-links {
+  position:absolute; right:0; top:calc(100% + 2px);
+  width:min(266px, 100vw - 2 * var(--name-gutter));
+  max-height:calc(100dvh - var(--name-height) - 14px);
+  margin:0; padding:6px; overflow:auto; overscroll-behavior:contain;
+  list-style:none; background:#fcfdfb; color:#254933; border:1px solid #cad5cd;
+  border-radius:10px; box-shadow:0 10px 40px #122b1e26;
+}
+.name-pinned .project-links { top:calc(var(--name-height) + 2px); }
+.project-links li { display:flex; align-items:stretch; border-radius:6px; }
+.project-links li:is(:hover,:focus-within) { background:#e8eee7; }
+.project-links a {
+  flex:1; align-content:center; padding:10px 4px 10px 12px;
+  font:600 14px/1.3 Arial,Helvetica,sans-serif; text-decoration:none; overflow-wrap:anywhere;
+}
+.project-copy {
+  flex:none; display:grid; place-items:center; width:44px; min-height:44px;
+  padding:0; border:0; border-radius:6px; color:inherit; background:none; cursor:pointer;
+}
+.project-copy:hover { background:#d6e4da; }
+.project-copy .copy-check, .project-copy.copied path:first-child { display:none; }
+.project-copy.copied .copy-check { display:block; }
+@media (hover:hover) and (pointer:fine) {
+  .project-links li:not(:hover,:focus-within) .project-copy:not(.copied) { opacity:0; }
+}
+@media(max-width:375px) {
+  .name-actions { gap:3px; }
+  .name-actions .name-contact, .project-picker > summary { padding-inline:4px; }
+}
+.name-banner :is(a,button,summary):focus-visible { outline:2px solid #2b6450; outline-offset:-2px; }
+.over-video .name-actions :is(.name-contact,summary):focus-visible { outline-color:white; }
+.name-reader { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+html.name-pinned { --portfolio-header-inset:var(--name-height); }
+html.name-pinned .opening-screen #about-heading { opacity:0; }
+html.name-pinned details[data-chapter-id][open]>.chapter-heading { top:var(--name-height); }
+html.name-project body { padding-top:var(--name-height); }
+@media (prefers-reduced-motion:reduce) { html:has(.name-banner) { scroll-behavior:auto; } }
+@media print { .name-banner { display:none !important; } #about-heading { opacity:1!important;scale:1!important } html.name-project body { padding:0; } }
+.portfolio-contact {position:fixed;inset:auto;box-sizing:border-box;width:min(365px,calc(100vw - 20px));max-height:calc(100dvh - 20px);margin:0;padding:20px;border:1px solid #cad5cd;border-radius:10px;background:#fcfdfb;color:#192d22;box-shadow:0 10px 40px #122b1e26;font:14px/1.45 Arial,Helvetica,sans-serif;overflow:auto;overscroll-behavior:contain;}
+.portfolio-contact *, .portfolio-contact *::before {box-sizing:border-box}
+.portfolio-contact [hidden] {display:none!important}
+.portfolio-contact::backdrop {background:rgba(25,39,31,.15)}
+html:has(.portfolio-contact[open]) {overflow:hidden}
+.portfolio-contact :is(a,button,input,textarea):focus-visible {outline:2px solid #386b51;outline-offset:2px}
+.portfolio-contact :is(h2,h3):focus {outline:0}
+.contact-heading {display:flex;align-items:center;justify-content:space-between;gap:8px}
+.portfolio-contact h2 {margin:0;font:normal 29px/1.12 Georgia,serif;letter-spacing:-.04em}
+.portfolio-contact button {font:600 13px/1.2 Arial,sans-serif;cursor:pointer;min-height:38px}
+.portfolio-contact .contact-close {width:38px;padding:0;border:0;border-radius:50%;background:transparent;color:#415448;font:25px/1 Arial,sans-serif;}
+.portfolio-contact .contact-close:hover {background:#e8eee7}
+.contact-links {display:flex;flex-wrap:wrap;gap:10px 24px;padding:9px 0 15px;border-bottom:1px solid #d8e0d8}
+.contact-links a {color:#2b4f3b;font:600 13px/1.45 Arial,sans-serif;text-underline-offset:3px;overflow-wrap:anywhere}
+.contact-links .contact-email {flex-basis:100%;margin-bottom:2px}
+.contact-form {margin:15px 0 0}
+.contact-form label {display:block;margin:0 0 12px;color:#263c2e;font:600 13px/1.45 Arial,sans-serif}
+.contact-form :is(input,textarea) {display:block;width:100%;margin:5px 0 0;padding:8px 10px;border:1px solid #a9b9ac;border-radius:5px;background:#fff;color:#19271f;font:normal 16px/1.45 Arial,sans-serif}
+.contact-form textarea {resize:vertical;min-height:68px;max-height:35dvh}
+.contact-foot {display:flex;align-items:center;justify-content:space-between;gap:15px}
+.contact-foot small {max-width:17ch;color:#506256;font:12px/1.4 Arial,sans-serif}
+.portfolio-contact .contact-primary {padding:8px 13px;border:1px solid #284b38;border-radius:5px;background:#284b38;color:white;white-space:nowrap}
+.contact-status {margin:12px 0 0;color:#304b39;font-size:13px}
+.contact-status:empty {margin:0}
+.portfolio-contact .contact-primary:disabled {opacity:.65;cursor:wait}
+@media print {.portfolio-contact {display:none!important}}
+
+
+.name-banner .name-home {max-width:calc(100% - 2 * var(--name-gutter) - var(--actions,175px) - 8px)}
+.name-banner .name-line {display:block; overflow:hidden; text-overflow:ellipsis}
+.name-pinned:not(.name-project) .name-line {animation:enter-name .24s ease-out}
+@keyframes enter-name {from {opacity:0; transform:translateY(5px)}}
+@media(prefers-reduced-motion:reduce){.name-banner .name-line{animation:none!important}}
+.over-video .name-actions {color:white;background:#14252bbb;border-radius:6px}
+.opening-screen:not(:has(.intro)){min-height:0;padding:clamp(58px,7vw,108px) 0 20px}
+.opening-screen:not(:has(.intro)) .opening-bio{grid-template-columns:1.5fr 1fr;gap:8%}
+.opening-screen:not(:has(.intro)) .bio-copy:only-child{grid-column:1/-1}
+.opening-screen .bio-copy{overflow-wrap:anywhere;min-width:0}
+@media(max-width:760px){
+ .opening-screen:not(:has(.intro)) .opening-bio{grid-template-columns:1fr;gap:26px}
+}

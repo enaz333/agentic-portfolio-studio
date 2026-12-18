@@ -1,18 +1,16 @@
 # Agentic Portfolio Studio
 
-Turn a rough conversation and a few photos into an editable portfolio. Work locally with Studio or ask a coding agent to help shape your first draft.
+Build a portfolio from a conversation, a few images and your own words. Edit the examples in a local visual editor or ask a coding agent to turn your materials into a new draft.
 
-**[Start here → Open the illustrated handbook](docs/SETUP.md)**
+**[Start here — illustrated handbook](docs/SETUP.md)** · [What’s new in v1.1](CHANGELOG.md) · [Upgrade an existing portfolio](docs/SETUP.md#upgrade-from-version-10)
 
-Choose **Use this template** to start your own repository, or download the source ZIP from **Code** → **Download ZIP**.
+![The fictional starter portfolio with an introduction, Contact and Projects controls, and the Paper Peaks illustration project](docs/figures/starter.png)
 
-Downloaded the ZIP? Extract it and double-click **START-HERE.html**. It opens offline before you install anything.
+## Try it locally
 
-Begin with one empty draft. Talk through an idea, choose the photos you have permission to use and shape the story in Portfolio Studio. **Save locally** writes supported changes to this folder. **Download Preview** makes rendered pages that can include drafts. Keep the editable folder until you have verified a complete backup.
+Choose **Use this template** to create your own repository or download the ZIP and extract it. Double-click **START-HERE.html** for the offline handbook. You can try the editor without a GitHub account, hosting service or AI subscription.
 
-## Quick start
-
-Use Node.js 22 and its bundled npm. From this folder, run the following commands.
+Use **Node.js 22** and its bundled npm. Open a terminal in the folder containing `package.json` and run these commands.
 
 ```sh
 npm ci
@@ -21,22 +19,29 @@ npm run build
 npm run dev
 ```
 
-Open the printed **Studio** link. Press **Ctrl+C** in the terminal to stop. Keep this server private. It has no login. The build replaces `dist/` with the public homepage, visible ready pages, referenced media and a missing-page response. Source files and drafts can be read by anyone who receives this repository.
+Open the printed **Portfolio** and **Studio** links. Keep the server on this computer. It has no login. Stop it with **Ctrl+C**.
 
-## Edit from GitHub later
+## Make it yours
 
-Once you’ve sent your reviewed files to GitHub, you can [connect ChatGPT or Codex](docs/SETUP.md#edit-from-a-chat-without-a-local-folder) and ask for changes without keeping a local working folder. Review a pull request before merging. A connected host may build that version automatically. You can bring the files back whenever you want to use Studio.
+1. In **Opening → Name & contact**, replace the fictional display name. Edit the greeting, bio and credentials separately. [Set up the contact form](docs/SETUP.md#set-up-the-contact-form) when you’re ready. Demo mode sends nothing.
+2. In **Projects**, try **Paper Peaks** for a card with highlights and **Loop Lab** for a simpler one. Change a title, undo the edit, then try **Full homepage** on desktop and mobile. The Projects menu follows the order of visible ready projects.
+3. Choose **Save locally** to keep changes in the editable folder. Refresh the Portfolio tab to see the saved version. To make a new project, use the [first-project workflow](docs/FIRST-PROJECT.md).
 
-## Working with an agent
+**Before sharing**, hide or replace both examples and check the bio, credits, contact details, social links and published URL. Anyone who receives the source can read hidden projects, drafts and unused files. Keep private originals, transcripts and recovery files elsewhere.
 
-- [Agent instructions](AGENTS.md)
-- [Turn a conversation into a project](docs/FIRST-PROJECT.md)
-- [Creative Intelligence and learning](docs/portfolio-creative/CREATIVE-GUIDE.md)
+## Keep your work safe
 
-Edit [the handbook source](docs/SETUP.md) and its local illustrations. Run `npm run guide` to regenerate the standalone edition. Tests check that it matches.
+- **Save locally** writes supported edits and selected prepared images. It never commits or publishes. New opening video imports are preview-only.
+- **Recovery → Download current changes** saves a private record of edits and original values without media. When browser storage is available, Studio keeps a temporary backup in the same tab for up to 24 hours. [Recover an interrupted edit](docs/SETUP.md#recover-unsaved-changes).
+- **Download Preview** produces rendered pages that can include drafts. Keep a separate backup of your editable folder.
+- **`npm run build`** replaces `dist/` with the public site. Deploy only that directory at the root of your domain. The editor and recovery tools stay local.
 
-## Boundaries and license
+## Work with an agent
 
-Local saving never commits or publishes. Newly imported opening videos are preview-only. The cloud adapters are inactive, hosted Studio needs separate engineering and PDF export is paused.
+Read [AGENTS.md](AGENTS.md) for editing and verification instructions, [Creative Intelligence](docs/portfolio-creative/CREATIVE-GUIDE.md) for editorial preferences and [connected editing](docs/SETUP.md#edit-from-a-chat-without-a-local-folder) for GitHub workflows.
 
-The starter code is available under the [MIT license](LICENSE). Keep the notice with copies. Check rights for your own content. npm installs esbuild and Marked under their respective MIT licenses.
+To update the handbook, edit [docs/SETUP.md](docs/SETUP.md) and run `npm run guide`. The tests check the offline edition against its source.
+
+## License and scope
+
+The starter is available under the [MIT license](LICENSE). Keep the notice with copies and check rights for any content you add. The npm dependencies esbuild and Marked have their own MIT licenses. Hosted Studio and cloud publishing are disabled in the starter. PDF export is paused.

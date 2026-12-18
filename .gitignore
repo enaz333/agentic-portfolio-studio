@@ -31,3 +31,4 @@ project-notes.md
 
 # Local save staging and recovery
 .portfolio-save-*/
+private-studio-changes-*.json

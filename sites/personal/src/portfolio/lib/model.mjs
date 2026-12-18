@@ -10,7 +10,7 @@ for (const g of ['bio','title','body','credentials','philosophy','photo','phTitl
 for (const g of ['bio','title','body','credentials','phTitle','phIntro','steps','photo','bridge']) base[g+'Scale']=[80,120,100];
 Object.assign(base,{paragraphGap:[0,32,10],stepGap:[0,30,9],phGap:[-15,30,0]});
 export const openingTuning = {desktop:base,mobile:Object.fromEntries(Object.entries(base).map(([k,v])=>[k,/[XY]$/.test(k)?[-30,30,0]:v]))};
-export const editable = ['title','titleLines','description','role','award','metadata','gallery','cardTuning','highlights','status','photography','palette','editorialEdits','elementLayout','photoPlacements','chapters','hidden'];
+export const editable = ['title','titleLines','description','role','award','metadata','gallery','cardTuning','highlights','highlightsEnabled','status','photography','palette','editorialEdits','elementLayout','photoPlacements','chapters','hidden'];
 export function gallerySettings(c) {
   return {featured:c.gallery.map(i=>i.src),showCaptions:c.slug!=='photography',galleryEnabled:true,slideshowFit:c.slug==='photography'?'natural':'auto',...c.photography};
 }
@@ -27,7 +27,28 @@ function bounded(values,ranges) {
 }
 function devices(values,ranges) { for(const [d,v] of Object.entries(values??{})) { assert(ranges[d],'Invalid device.');bounded(v,ranges[d]); } }
 export function assetExists(source,path) { assert(safePath(path) && Object.hasOwn(source.assets,path) && source.assets[path],`Missing approved media: ${path}`); }
-export function validateOpening(c,source) {
+export function validateOpening(c,source,preview=false) {
+  if(c.profile!==undefined) {
+    const profile=c.profile;
+    const fields={siteUrl:2000,name:90,mode:12,email:254,endpoint:2000,instagram:2000,linkedin:2000,website:2000};
+    assert(profile && typeof profile==='object' && !Array.isArray(profile),'Invalid profile.');
+    for(const [key,value] of Object.entries(profile)) {
+      assert(Object.hasOwn(fields,key),'Unknown profile field.');
+      text(value,fields[key]);
+    }
+    assert(['hidden','demo','email','form'].includes(profile.mode??'hidden'),'Unknown contact mode.');
+    for(const key of ['siteUrl','endpoint','instagram','linkedin','website']) {
+      const value=profile[key];
+      if(!value)continue;
+      let url;
+      try { url=new URL(value); } catch {}
+      if(key==='siteUrl')assert(url&&url.pathname==='/'&&!url.search&&!url.hash,'Use the public site root, such as https://example.com/.');
+      assert(url?.protocol==='https:'&&!url.username&&!url.password,'Enter a complete HTTPS URL for '+key+'.');
+    }
+    if(profile.email)assert(/^[a-zA-Z0-9._+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(profile.email),'Check your public email address.');
+    if(!preview && profile.mode==='email')assert(profile.email,'Add an email address or choose Demo.');
+    if(!preview && profile.mode==='form')assert(profile.endpoint,'Add a form endpoint or choose Demo.');
+  }
   text(c.title,150);assert(['above','below'].includes(c.bioPosition??'below'),'Invalid biography position.');
   assert(Array.isArray(c.paragraphs)&&c.paragraphs.length>=1&&c.paragraphs.length<=6,'Use 1–6 biography paragraphs.'); c.paragraphs.forEach(x=>text(x));
   assert(Array.isArray(c.credentials)&&c.credentials.length===2,'Use two credential columns.');
@@ -103,7 +124,12 @@ export function validateProject(c,source,preview=false) {
   for(const k of ['start','accent','textShade','middle','end','mobileBase'])if(k in c.palette||['accent','textShade','middle','mobileBase'].includes(k))assert(/^#[0-9a-fA-F]{6}$/.test(c.palette[k]),'Invalid project palette.');
   assert(typeof(c.palette.custom??false)==='boolean','Invalid project palette.');
   if(c.displayFont)assert(/^[A-Za-z0-9 ,"'_-]{1,150}$/.test(c.displayFont),'Invalid display font.');
-  if(!preview&&c.status==='ready')assert(c.description?.trim()&&c.gallery.length&&c.highlights.length>=3&&c.highlights.every(h=>h.title.trim()&&h.text.trim()),`${c.slug}: complete description, gallery and 3–8 highlights before publishing.`);
+  assert(c.highlightsEnabled===undefined||typeof c.highlightsEnabled==='boolean','Invalid highlight visibility.');
+  if(!preview&&c.status==='ready'){
+    assert(c.description?.trim()||rows.some(r=>(r.kind??'custom')==='custom'&&!r.label?.trim()&&r.text?.trim()),c.slug+': enter a subtitle or an unlabeled description.');
+    assert(c.gallery.length,c.slug+': add a gallery image.');
+    if(c.highlightsEnabled??(c.highlights.length>0))assert(c.highlights.length>=3&&c.highlights.every(h=>h.title.trim()&&h.text.trim()),c.slug+': complete 3–8 highlights or switch them off.');
+  }
   if(c.status==='ready') {
     if(PDF_ENABLED){
       assert(c.pdf?.include&&Array.isArray(c.pdf.coverImages)&&c.pdf.coverImages.length>=1&&c.pdf.coverImages.length<=2,`${c.slug}: prepare an individual PDF cover before approving a new project for publication.`);
@@ -128,7 +154,7 @@ export function validateModel(m,source,preview=false) {
   assert(new Set(m.projects.map(p=>p.slug)).size===m.projects.length,'Duplicate project slug.');
   assert(Array.isArray(m.site.projectOrder)&&new Set(m.site.projectOrder).size===m.projects.length&&m.site.projectOrder.length===m.projects.length&&m.projects.every(p=>m.site.projectOrder.includes(p.slug)),'Invalid project order.');
   const gap=m.site.expandedContentGap??32;assert(Number.isFinite(gap)&&gap>=-240&&gap<=240,'Expanded content gap must be -240–240px.');
-  validateOpening(m.opening,source);for(const c of m.projects) validateProject(c,source,preview);return m;
+  validateOpening(m.opening,source,preview);for(const c of m.projects) validateProject(c,source,preview);return m;
 }
 export function merge(source,data,preview=false) {
   const m=model(source);assert(Array.isArray(data.projects)&&data.projects.length===m.projects.length&&new Set(data.projects.map(p=>p.slug)).size===m.projects.length,'Invalid project list.');

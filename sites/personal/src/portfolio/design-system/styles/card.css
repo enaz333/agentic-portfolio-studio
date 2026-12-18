@@ -360,3 +360,9 @@
 .natural-slide{display:flex;align-items:center;justify-content:center}
 .natural-slide img{position:static;inset:auto;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain}
 .natural-slide picture{display:contents}
+
+@container(min-width:761px){
+ .summary-panel>.deck,.summary-panel>.footer:has(>.details:only-child){max-width:510px}
+ .copy-panels{overflow:clip visible;clip-path:none}
+}
+.card .footer .details:only-child{margin-inline-start:auto;translate:none}

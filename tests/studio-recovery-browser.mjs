@@ -1,0 +1,110 @@
+// Run against a disposable copy. Intercept all saves, never change source files.
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {startPreview} from '../scripts/preview_portfolio.mjs';
+const {chromium}=await import(process.env.PORTFOLIO_BROWSER_MODULE||'playwright');
+const browser=await chromium.launch({executablePath:process.env.PORTFOLIO_CHROME});
+const {origin,server}=await startPreview(0);
+try{
+ const page=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'reduce'});
+ page.setDefaultTimeout(6000);
+ const errors=[];
+ page.on('pageerror',e=>{errors.push(e.message);console.error(e.message)});
+ page.on('dialog',dialog=>dialog.accept());
+ let saves=0;
+ await page.route('**/studio/api/save-local',route=>{
+  saves++;
+  return route.fulfill({status:503,json:{error:'Test interruption'}});
+ });
+ await page.route('**/studio/api/state*',route=>route.abort(),{times:1});
+ await page.goto(origin+'/studio');
+ await page.click('#startup-retry');
+ const ready=()=>page.waitForFunction(()=>document.querySelector('#preview')?.renderedSequence>0);
+ await ready();
+ const field=page.locator('#project-title');
+ const original=await field.inputValue(),edit='Recovery test title';
+ await field.fill(edit);
+ await page.click('#opening-tab');
+ await page.fill('[data-profile=website]','https://');
+ await page.waitForFunction(()=>document.querySelector('#preview-info').textContent.includes('incomplete'));
+ assert.equal(await page.inputValue('[data-profile=website]'),'https://');
+ await page.fill('[data-profile=website]','https://example.org/');
+ await page.waitForFunction(()=>document.querySelector('#backup-status').textContent.includes('updated'));
+ await page.reload();
+ await ready();
+ assert.equal(await field.inputValue(),original);
+ await page.click('#tab-panel summary');
+ await page.click('#restore-tab');
+ assert.equal(await field.inputValue(),edit);
+ await page.click('#undo');
+ assert.equal(await field.inputValue(),original);
+ await page.click('#redo');
+ assert.equal(await field.inputValue(),edit);
+ await page.click('#save-local');
+ await page.waitForFunction(()=>document.querySelector('#status').textContent.includes('Save not confirmed'));
+ assert.equal(saves,1);
+ assert.equal(await field.inputValue(),edit);
+ await page.click('#tab-panel summary');
+ await page.context().setOffline(true);
+ const downloading=page.waitForEvent('download');
+ await page.click('#local-download');
+ const backup=JSON.parse(await readFile(await (await downloading).path(),'utf8'));
+ assert(backup.changes.some(c=>c.before===original&&c.after===edit));
+ await page.context().setOffline(false);
+ await page.route('**/studio/api/download',route=>route.fulfill({
+  headers:{'Content-Disposition':'attachment; filename="preview.zip"'},
+  contentType:'application/zip',body:'broken'
+ }),{times:1});
+ await page.selectOption('#download-scope','all');
+ await page.click('#download');
+ await page.waitForFunction(()=>document.querySelector('#status').textContent.includes('incomplete'));
+ const zip=page.waitForEvent('download');
+ await page.click('#download');
+ assert.equal(await (await zip).failure(),null);
+ assert.equal(saves,1);
+ await page.click('#reload');
+ await page.waitForFunction(()=>document.querySelector('#status').textContent.includes('Reset to'));
+ assert.equal(await field.inputValue(),original);
+ // A backup from another saved revision must remain available for export only.
+ await field.fill(edit);
+ await page.route('**/studio/api/state*',async route=>{
+  const response=await route.fetch();
+  const state=await response.json();
+  await route.fulfill({json:{...state,sourceCommit:'new-version'}});
+ },{times:1});
+ await page.reload();
+ await ready();
+ await page.click('#tab-panel summary');
+ await page.click('#restore-tab');
+ await page.waitForFunction(()=>document.querySelector('#status').textContent.includes('source changed'));
+ assert.equal(await field.inputValue(),original);
+ assert(await page.isVisible('#export-tab'));
+ await page.click('#discard-tab');
+ await page.click('#tab-panel summary');
+ await page.fill('#title-lines','First\nSecond\nThird\nFourth');
+ await field.fill('Mobile heading');
+ await page.click('#save-local');
+ assert.match(await page.innerText('#status'),/three desktop title lines/);
+ assert.equal((await page.inputValue('#title-lines')).split('\n').length,4);
+ assert.equal(saves,1);
+ await page.click('#reload');
+ await page.waitForFunction(()=>document.querySelector('#status').textContent.includes('Reset to'));
+ await page.click('[data-tab=gallery]');
+ await page.waitForSelector('[data-photo-upload]');
+ await page.click('[data-tab=copy]');
+ const preview=page.frameLocator('#preview');
+ const card=preview.locator('portfolio-card').first();
+ await card.waitFor();
+ await card.evaluate(el=>el.setGalleryIndex(1));
+ await page.click('#opening-tab');
+ await page.waitForFunction(()=>document.querySelector('#preview').dataset.section==='opening');
+ await page.click('#projects-tab');
+ await page.waitForFunction(()=>document.querySelector('#preview').dataset.section==='projects');
+ assert.equal(await card.evaluate(el=>el.getGalleryIndex()),1);
+ assert.deepEqual(errors,[]);
+ console.log('Passed startup retry, incomplete fields, recovery, undo, failed save, offline backup, ZIP verification, reset, stale backup rejection, title validation and workspace restoration.');
+}finally{
+ await browser.close();
+ server.closeAllConnections();
+ server.close();
+}

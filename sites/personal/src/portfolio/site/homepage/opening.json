@@ -1,11 +1,32 @@
 {
-  "title": "",
+  "title": "Hi, I’m Alex.",
   "paragraphs": [
-    ""
+    "I’m an illustrator and graphic designer who works with cut paper and bold patterns. Here are two of my favorite experiments."
   ],
   "credentials": [
-    [],
-    []
+    [
+      {
+        "heading": "Based in",
+        "items": [
+          {
+            "text": "Portland, OR"
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "heading": "Available for",
+        "items": [
+          {
+            "text": "Illustration"
+          },
+          {
+            "text": "Print design"
+          }
+        ]
+      }
+    ]
   ],
   "bioPosition": "below",
   "video": "",
@@ -38,5 +59,15 @@
   "tuning": {
     "desktop": {},
     "mobile": {}
+  },
+  "profile": {
+    "name": "Alex Rivera",
+    "siteUrl": "",
+    "mode": "demo",
+    "email": "",
+    "endpoint": "",
+    "instagram": "",
+    "linkedin": "",
+    "website": ""
   }
 }

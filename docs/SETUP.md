@@ -1,10 +1,12 @@
-# How does this project work?
+# Agentic Portfolio Studio handbook
 
-Your portfolio starts as a folder on your computer. Codex can turn your story and photos into a draft, and Studio lets you adjust what you see. When you decide to share it, GitHub can keep the version you send and Cloudflare can build a public website from it.
+Version 1.1.0 starts with a fictional portfolio you can edit. Try a title change, personalize the introduction and add your first project. Everything you need to edit and preview the site runs on your computer.
+
+**Already have a portfolio?** [Upgrade from version 1.0](#upgrade-from-version-10) in a separate folder to protect your work.
 
 ![Codex edits files, Studio previews and saves, and you apply ChatGPT suggestions. After review, send a version to GitHub. A connected Cloudflare build can put the site online.](figures/changes.svg)
 
-**Just trying it?** [Open the folder and try one edit](#1-set-up-your-computer). If Studio is already open, [start with a conversation](#2-make-your-first-project).
+**Just trying it?** [Open the folder and try one edit](#1-set-up-your-computer). If Studio is already open, [set up your name, bio and contact form](#set-up-your-portfolio).
 
 ## Which tool should I open?
 
@@ -29,7 +31,9 @@ You can try the portfolio and Studio without either account. Codex and ChatGPT a
 5. [Go live with Cloudflare](#5-go-live-with-cloudflare)
 6. [Make changes later](#6-make-changes-later)
 
-Chapters 1–3 work on your computer. Chapters 4 and 5 are optional. [Jump to troubleshooting](#if-something-goes-wrong) whenever you need it.
+**Quick links** · [Personalize your portfolio](#set-up-your-portfolio) · [Connect a contact form](#set-up-the-contact-form) · [Recover unsaved edits](#recover-unsaved-changes) · [Troubleshooting](#if-something-goes-wrong)
+
+Chapters 1–3 work on your computer. Chapters 4 and 5 are optional.
 
 ## 1. Set up your computer
 
@@ -37,7 +41,7 @@ You’ll open two views in a browser and try an edit you can undo. You need a Ma
 
 ### Find the right folder
 
-1. On the download page, choose the **source ZIP**. On a GitHub repository page, use [**Code** → **Download ZIP**](https://docs.github.com/en/repositories/working-with-files/using-files/downloading-source-code-archives). A ZIP is a packed copy of the files. Downloading one doesn’t create a repository in your account.
+1. On the release page, download **agentic-portfolio-studio-v1.1.0.zip** under **Assets**. On a GitHub repository page, use [**Code** → **Download ZIP**](https://docs.github.com/en/repositories/working-with-files/using-files/downloading-source-code-archives). A ZIP is a packed copy of the files. Downloading one doesn’t create a repository in your account.
 2. On a Mac, double-click the ZIP. On Windows, right-click it and choose **Extract All**, then **Extract**.
 3. Move the extracted folder to a place you can find tomorrow. Choose a private location on your computer outside automatic sharing or syncing. Keep the ZIP as a clean backup.
 4. Open the folder. If all you see is one more folder, open that too. Find **START-HERE.html**, **package.json**, **sites** and **scripts** together. This is the project folder, sometimes called its *root*.
@@ -61,8 +65,8 @@ computer. Install the locked packages,
 run the checks and start the local
 preview. Give me the Portfolio and
 Studio links and tell me how to stop the
-preview. Keep my files and the blank
-draft intact. Don’t connect accounts or
+preview. Keep my files and the sample
+projects intact. Don’t connect accounts or
 publish.
 ```
 
@@ -85,30 +89,73 @@ node -v
 npm -v
 ```
 
-**You should see** a number beginning with `v22.` and then an npm version number. The walkthrough used npm 10.9.8 with Node.js 22.23.2. If the first number differs, ask Codex to help select Node 22 without replacing versions used by your other projects. If a command is missing, close and reopen the terminal after installation.
+**You should see** a number beginning with `v22.` and then an npm version number. If the first number differs, ask Codex to help select Node 22 without replacing versions used by your other projects. If a command is missing, close and reopen the terminal after installation.
 
-4. Run these lines in the same window. The first downloads the versions listed in `package-lock.json`, a file that keeps installations consistent. The second starts a small program on your computer that serves the preview.
+4. Run these lines in the same window. The first installs the packages listed in `package-lock.json`. The next two check the files and build the public pages. The last starts your local preview.
 
 **In Terminal or Command Prompt · Install and start**
 
 ```sh
 npm ci
+npm test
+npm run build
 npm run dev
 ```
 
-Leave the window open. The last command keeps running. If you see a message about a missing `package.json`, go back to [Find the right folder](#find-the-right-folder).
+Leave the window open. The last command keeps running. On a fresh copy, the build reports three public pages and four assets. It also creates a missing-page response. If you see a message about a missing `package.json`, go back to [Find the right folder](#find-the-right-folder).
 
 ### Try one edit
 
 1. Open the printed **Portfolio** link in your browser. Usually it is [http://127.0.0.1:8877/](http://127.0.0.1:8877/). This address stays on this computer. Keep the server private because it has no password.
 2. Open **Studio** in a second tab, usually [http://127.0.0.1:8877/studio](http://127.0.0.1:8877/studio).
-3. In **Projects**, find **Untitled project**. If you can’t see the fields under the row, click its title once. On a narrow screen, look below the preview.
+3. In **Projects**, find **Paper Peaks**. If you can’t see the fields under the row, click its title once. On a narrow screen, look below the preview.
 4. Under **Copy**, type a different **Title**. Click outside the box.
-5. Choose **Undo** at the top. Leave the original title in place so Codex can reuse this empty draft.
+5. Choose **Undo** at the top. This restores the sample title.
 
-**You should see** the title change and change back. The Portfolio tab still says “No projects yet.” A *draft* is work you can edit in Studio while keeping it out of the public pages.
+**You should see** the title change and change back. The Portfolio tab shows two fictional projects, Paper Peaks and Loop Lab. Replace or hide both before sharing your site. A *draft* is work you can edit in Studio while keeping it out of the public pages.
 
-> **You can stop here.** Close the tabs and press **Ctrl+C** in the terminal running the preview. If Codex started it, ask it to stop that local server. Tomorrow, open the same folder, run `npm run dev` or ask Codex to start it, and reopen the printed Studio link. Repeat `npm ci` only for a fresh copy or a changed lockfile.
+> **You can stop here.** Save any edits you want to keep. Close the tabs and press **Ctrl+C** in the terminal running the preview. If Codex started it, ask it to stop that local server. Tomorrow, open the same folder, run `npm run dev` or ask Codex to start it, and reopen the printed Studio link. Repeat `npm ci` only for a fresh copy or a changed lockfile.
+
+### Set up your portfolio
+
+Open **Studio → Opening**. Alex Rivera, the biography, location and both projects are fictional examples. Keep the Portfolio tab open next to Studio.
+
+**Choose a starting point.** To practice, edit the two samples in place. For your own portfolio, keep them as references and [add a draft with its own address](#2-make-your-first-project). To start with a blank homepage, hide both samples under **Projects → Copy**, clear the biography and credentials, choose **Hide Contact** and save. Clear the display name to use the site title instead.
+
+#### Add your name and bio
+
+1. In **Name & contact**, enter your **Display name**. This appears in the homepage tab, footer and the header that stays at the top as visitors scroll. Use a short name if space is tight on a phone.
+2. Open **Biography**. Replace the greeting and write a sentence about what you make and who it’s for. The greeting can be informal, even if you use your full name in the header.
+3. In **Credentials**, replace or remove the sample location and services. You can use these columns for collaborators, selected clients or links. Check every link.
+4. **Opening video** and **Philosophy** are optional. With no video, the bio sits directly above your projects. Use **Opening order** if you add a video. A newly imported video is preview-only.
+5. Choose **Save locally**, refresh the Portfolio tab and scroll. Click your name to return to the top. On a standalone project page it returns to the homepage.
+
+#### Set up the contact form
+
+In **Opening → Name & contact**, choose a **Contact form** option. Website, Instagram and LinkedIn take full HTTPS links. Leave unused fields blank. When Contact is visible, any email you enter appears as a link. Even when Contact is hidden, saved fields remain in the source files. Remove any information you would not want a repository reader to see.
+
+| Option | What to enter | What visitors see on the built site |
+| --- | --- | --- |
+| Demo | Nothing | They can try the form. No message leaves the page. |
+| Open email app | A public email address | The visitor reviews a draft and presses Send in their email app. |
+| Send to form endpoint | A public HTTPS submission URL | The form sends directly to the configured service. |
+| Hide Contact | Nothing | The button and contact links disappear. |
+
+**Direct delivery needs a compatible service.** Choose **Open email app** for the simplest setup without a server. For direct delivery, follow these steps.
+
+1. Create a form with a service or server you control. Verify your destination inbox there. Enable spam protection and rate limits.
+2. Confirm that the service accepts a JSON POST with `name`, `email` and `message`. It must respond directly with a successful HTTP status and JSON containing `{"ok":true}`. A redirect to a thank-you page won’t work. A different domain must allow your site’s origin and the browser’s OPTIONS request.
+3. Choose **Send to form endpoint**. Paste the public HTTPS submission URL in **Public HTTPS form endpoint** and save. Anyone who can read this page’s source can see that address. Keep passwords, private tokens and API keys on the server.
+
+**Test before sharing.** Save locally. Studio, downloaded previews and the Portfolio tab served by `npm run dev` always simulate form submissions. The email and social links themselves are real. To verify delivery, serve the built `dist/` folder on a test host you control. Send yourself a test message and check the inbox and reply address. An acceptance message only confirms that the service accepted the request. If the service fails or takes longer than 20 seconds, the form keeps the message and gives control back to the visitor. It never resends automatically.
+
+#### Choose what appears in Projects
+
+Open **Projects → Full homepage** and use **Preview**. Drag project rows to reorder them. The menu follows that order and includes visible ready projects only. To remove a sample from the website, select its row, open **Copy**, check **Hide project from website** and save. Repeat for the other sample. A hidden project remains in the editable folder. If you reuse a sample, replace its title, sample label, credits, images, captions, highlights and story.
+
+Open the **Projects** menu as a visitor. Select a title to jump to its card or use the copy button beside it to share a direct link. On desktop, hover over the row or focus it with the keyboard. Escape closes the menu. Host the site at the domain root. Once you have a domain, enter its full HTTPS address in **Opening → Name & contact → Published site URL**. Copied links will use that address. The homepage sharing image comes from your video poster or the first visible project’s lead image. Without a published address, the browser copies the current site address and offline previews hide the copy button. Local links only work on your computer.
+
+**You should see** your greeting and credentials on the homepage, your name after scrolling, and the same project order on the homepage and individual project pages. Check **Desktop** and **Mobile**. Save locally before leaving.
 
 [Next · Tell your story](#2-make-your-first-project) · [Contents](#contents)
 
@@ -135,8 +182,8 @@ telling. Ask up to three short questions
 only if the answers would change the
 page. If you have enough, start writing.
 
-Reuse the empty project if it’s
-untouched. Keep my voice, credit
+Create a new draft alongside the
+examples. Keep my voice, credit
 collaborators and use only material I’ve
 cleared for this draft. Choose and
 sequence the images. Build the story
@@ -235,7 +282,7 @@ You’ll get the image choices and captions with the draft, after you finish sen
 
 If you only get an outline, ask Codex to write the actual draft in the open folder and show you the running Studio link. If Studio still shows the old title, save any changes you want to keep before you restart the preview.
 
-The first untouched draft lives in `sites/personal/src/portfolio/projects/untitled/`. Its title can change without changing the folder name. If that project already contains work, Codex should add a new folder and keep the existing order.
+The examples live in `sites/personal/src/portfolio/projects/paper-peaks/` and `sites/personal/src/portfolio/projects/loop-lab/`. Changing a title keeps its original URL. For a new URL, ask Codex to create a new project folder.
 
 **In Codex · Start a second project**
 
@@ -270,15 +317,24 @@ Use the Studio tab from chapter 1. You’ll keep one small edit, close the tab a
 
 **You should see** your edited title. **Reset** asks before it discards unsaved edits across the workspace. Cancel to keep working. Confirm to return to the last version the server loaded or saved. Reset won’t erase an edit already saved to disk.
 
-> **If saving fails, keep the tab open.** Copy the changed wording somewhere private and note the settings. A newer save in another tab or a file change by Codex can make this tab out of date. Open a fresh tab to compare. After direct file edits, restart the server first. Reapply only the changes you still need. If a save stays stuck or a build reports an interrupted save, keep the hidden folder named `.portfolio-save-local`. Ask Codex to compare its backups with your files before changing anything.
+> **If saving fails, keep the tab open.** Choose **Recovery → Download current changes** and keep the JSON somewhere private. A newer save in another tab or a file change by Codex can make this tab out of date. Open a fresh tab to compare. After direct file edits, restart the server first. Reapply only the changes you still need. If a save stays stuck or a build reports an interrupted save, keep the hidden folder named `.portfolio-save-local`. Ask Codex to compare its backups with your files before changing anything.
+
+### Recover unsaved changes
+
+**Save locally** is the durable copy. While editing, look for **Tab backup updated**. If the server stops or you lose the preview, keep this tab open. Choose **Recovery → Download current changes**. It works offline and contains the changed fields and original values for manual review. Keep the JSON private and outside your project. It contains no photos or video. The separate **Download Preview** action creates rendered pages.
+
+If you reloaded Studio, look for **Recovery available** in the same tab within 24 hours. Choose a backup, then **Restore tab changes**. Check the preview, use Undo if needed, and choose **Save locally**. Restore does not write files. If the saved version changed, use **Download backup** and compare the changes manually. New edits do not replace earlier unreviewed backups. Closing the tab, blocked browser storage and switching to a different browser or port can make recovery unavailable. Temporary media may need to be imported again after restarting the server.
+
+**If Studio fails to start**, check the terminal and use **Retry startup**. For an interrupted preview, wait for the automatic retry or choose **Retry preview**. A timed-out save may already have reached disk. Studio never repeats it automatically. Check the saved files before retrying. If a photo batch stops, review the results in Gallery, keep the photos already added and select only the missing ones. Supply alternative text before saving.
 
 ### What survives closing the window?
 
-![Four places to look. Unsaved edits disappear. Reopen saved files in Studio, pushed versions in GitHub and deployed pages at the site address.](figures/keep.svg)
+![Four places to look. Unsaved tab edits are temporary. Reopen saved files in Studio, pushed versions in GitHub and deployed pages at the site address.](figures/keep.svg)
 
 | Where | How to get back |
 | --- | --- |
-| Unsaved tab | Keep it open. Save before closing or refreshing. |
+| Unsaved tab | Save before closing. After a reload, check **Recovery available** in the same tab. |
+| Private changes JSON | Open it locally to compare original and edited values. It has no media or automatic import. |
 | Editable folder | Start the preview there and open Studio. Keep a private backup of the folder. |
 | Version sent to GitHub | Open the repository and check the commit history. Unsaved work and later local changes aren’t there. |
 | Public deployment | Open the address from Cloudflare. It shows the deployed build. |
@@ -303,6 +359,8 @@ Studio saves selected, prepared JPEG copies under the project’s `assets/web/`.
 **Opening video** imports are temporary. Download a preview if needed. Choose **Opening** → **Opening video** → **Discard video preview** before saving other edits. For a lasting video, ask Codex to place a cleared web MP4 and matching poster in the opening’s assets and update the source.
 
 ### Edit words and layout
+
+**Title** supplies the mobile heading and project menu label. Use **Desktop title lines** for up to three custom lines. When you rename a project, revise those lines too or clear them to use the same title everywhere.
 
 1. Choose **Preview** to use links and open **Full project details**. Choose **Edit** to click a supported story paragraph. Change the text and choose **Done**. If an item won’t open, ask Codex to edit it in the source.
 2. Use **Spacing** to adjust the card for the selected device. Use **Align** to move a supported element. Switch views and check nearby text for overlap.
@@ -366,14 +424,14 @@ approvals. Don’t invent filler, change
 status, send files or publish.
 ```
 
-Use the list Codex returns to check gaps. A ready project needs a title, a subtitle (called `description` in the files), a gallery with alternative text, three to eight complete highlights and a story file. If you set a featured list, include at least one photograph.
+Use the list Codex returns to check gaps. A ready project needs a title, a subtitle or an unlabeled description in Additional text, a gallery with alternative text and a story file. If you set a featured list, include at least one photograph.
 
-In **What's cool**, choose **+ Add highlight**. Write one point in **Lead line** and explain it in **Explanation**. If the story only supports one or two points, or you’re waiting for a photo, keep the draft. You can still edit it and download a preview.
+In **What's cool**, choose **+ Add highlight**. Write one point in **Lead line** and explain it in **Explanation**. Turn on **Show “What makes it cool?”** for three to eight complete points. Turn it off to keep the text in Studio and omit it from the site. Paper Peaks demonstrates the panel and Loop Lab shows the simpler card.
 
 Read the actual story. A successful check can’t establish truth or permission.
 
 1. When you approve it, open **Copy** → **Project status** and choose **Ready**. Leave **Hide project from website** unchecked.
-2. Choose **Save locally**. Refresh the Portfolio tab. Check the card, **Full project details** and the separate page, usually `/untitled/` for the first project. This is still a local preview.
+2. Choose **Save locally**. Refresh the Portfolio tab. Check the card, **Full project details** and the separate page, such as `/paper-peaks/` for the first example. This is still a local preview.
 3. To take it out of the next build, check **Hide project from website** and save, or return it to **Private draft**. An already live page stays live until you deploy the updated build. Earlier commits, shared previews and older deployments may still contain the material.
 
 [Next · Keep a version on GitHub](#4-keep-a-copy-on-github) · [Contents](#contents)
@@ -386,7 +444,7 @@ A **repository** is a folder with version history. A **commit** records a snapsh
 
 ### Check before you send
 
-Save your edits and stop the preview. Anyone who can read the repository can read drafts, prepared media and the learning guides. Check the public name and email you want on commits. Keep the original MIT notice with the code and check permissions for your own work.
+Save your edits and stop the preview. Anyone who can read the repository can read drafts, prepared media, hidden contact settings and the learning guides. Keep private changes JSON files and recovery folders outside the repository. Check the public name and email you want on commits. Keep the original MIT notice with the code and check permissions for your own work.
 
 **In Codex · Review only**
 
@@ -412,7 +470,7 @@ Expect two lists. The repository may include source files that won’t appear in
 2. In GitHub Desktop choose **File** → **New Repository** or the welcome option to create a new repository on your hard drive. Give it an unused name such as `my-portfolio`. Choose a private local parent folder. Desktop creates a new folder inside it.
 3. Leave the optional README, ignore rules and license additions off. Choose **Create Repository**. A *branch* is a line of versions. Check **Current branch** is `main`. If another branch name appears, settle that name before using the settings in chapter 5.
 4. Copy the reviewed files from the starter **into** this new folder. Put `package.json` directly inside it. Include `package-lock.json`, `.gitignore`, the root guides and license, and the `docs`, `scripts`, `sites`, `tests` and `workers` folders. On a Mac, **Command+Shift+.** reveals hidden files. On Windows, turn on **View** → **Show** → **Hidden items**.
-5. Leave out `.git`, `node_modules`, `dist`, `.env` files, `.portfolio-save-local`, other recovery folders, ZIPs, private inputs and originals. Keep the new folder’s own Git data intact. If anything is uncertain, pause and repeat the review in that folder.
+5. Leave out `.git`, `node_modules`, `dist`, `.env` files, `.portfolio-save-local`, `private-studio-changes-*.json`, other recovery files, ZIPs, private inputs and originals. Keep the new folder’s own Git data intact. If anything is uncertain, pause and repeat the review in that folder.
 6. Use this **new folder** for future edits. Open a [new terminal here](#start-without-codex). Run `npm ci`, then `npm test` and `npm run build`. Start the preview with `npm run dev`. Confirm your work opens from this copy before storing the old one as a backup.
 
 Already working in your own independent repository with history? Open it in GitHub Desktop. Check the account and folder, then use the update steps below. Avoid a second nested repository.
@@ -499,6 +557,8 @@ This optional chapter can put a website on the public internet. Use **Cloudflare
 
 ### Check what visitors will get
 
+**Before your first deployment**, replace the sample name, location and services. Hide or fully replace Paper Peaks and Loop Lab. Check your public links, decide whether to show Contact and verify the domain used by copied links. Check what appears in the built pages separately from what will be readable in the source repository.
+
 1. Stop the local preview with **Ctrl+C** if it’s running. In your working folder, run the commands below before you connect anything. A *build* makes a fresh set of pages from your saved files.
 
 **In Terminal or Command Prompt · Check and build**
@@ -508,7 +568,7 @@ npm test
 npm run build
 ```
 
-2. Open `dist` in your file manager. Look for `index.html`, `404.html`, a folder for each visible ready project and the web media used by those pages. A blank starter has just the two HTML files. The [404 page](https://developers.cloudflare.com/pages/configuration/serving-pages/) makes unknown addresses show a missing page.
+2. Open `dist` in your file manager. Look for `index.html`, `404.html`, a folder for each visible ready project and the web media used by those pages. The starter includes both sample project folders. The [404 page](https://developers.cloudflare.com/pages/configuration/serving-pages/) makes unknown addresses show a missing page.
 3. Start the preview again with `npm run dev` and check the Portfolio tab. Review the opening, which can appear even with no ready projects. Check the matching commit on GitHub. Cloudflare reads that version. It cannot see unsent local changes.
 
 ### Connect only your repository
@@ -559,6 +619,32 @@ Start with the same folder you last saved in. If you followed chapter 4, use the
 5. Commit the approved changes. Push only when the outgoing versions can be shared and any connected public rebuild may start.
 6. If hosted, check the latest production deployment, commit and public address. Reopen the exact page you changed.
 
+### Upgrade from version 1.0
+
+Your portfolio is an independent copy. A new starter release won’t update it automatically. Keep the old folder until you’ve checked the new build.
+
+1. Save locally, stop the preview and back up the entire editable folder privately. If you have a Git repository, preserve its history. Extract version 1.1.0 into a **separate** folder.
+2. In the new folder, move the two sample project directories outside `sites/personal/src/portfolio/projects/`. Copy your old project folders there, including their content and web images. Keep all existing slugs.
+3. Under `sites/personal/src/portfolio/`, copy your old `site/site-config.json`, `site/homepage/opening.json`, any `site/homepage/assets/` and `media.json`. Keep your existing `docs/portfolio-creative/` notes private. If you customized other code or styles, compare the versions and bring those edits across individually.
+4. Run `npm ci`, `npm test`, `npm run build` and `npm run dev` in the new folder. Check the opening, project order, titles, images, standalone pages and hidden projects. Make sure there’s no example content on your public site. Save a small edit and reopen Studio to verify it.
+5. When satisfied, use the reviewed files for your next update. If anything is missing, stop the new preview and reopen your untouched backup. Keep the old copy until the new version is verified.
+
+Older profiles start with Contact hidden. Set your display name and links in **Opening → Name & contact**. Older projects without the new highlights setting keep their existing highlights. Once you change the switch, enabled highlights appear on the homepage card only. Turning them off keeps the text in the editable project.
+
+**In Codex · Upgrade an existing copy**
+
+```text
+Compare my current portfolio with the
+fresh starter in a separate folder.
+Preserve my projects, URLs, media, Studio
+edits, settings and customizations.
+Keep example content out of my site.
+Test the upgraded copy on desktop and
+mobile and show me what changed.
+Keep my original folder intact.
+Do not commit, push or deploy.
+```
+
 ### If something goes wrong
 
 | What happened | Try this first |
@@ -568,8 +654,9 @@ Start with the same folder you last saved in. If you followed chapter 4, use the
 | Port 8877 is busy | In the terminal already running this preview, press **Ctrl+C**. Ask Codex to identify any unfamiliar process before stopping it. |
 | The homepage is blank | Check **Projects** in Studio. Drafts and hidden projects have no public page. Check the opening separately. |
 | A photo is missing | Check the chosen photo, featured star, gallery visibility, filename and capitalization. Confirm the web copy was saved and included in the commit. |
-| An edit disappeared | Check which folder you opened. Look for the last local save. An HTML preview can help you retype words but can’t restore the editable project. |
-| A tab is stale | Keep it open. Copy unsaved changes, compare the newest saved version in another tab and reapply deliberately. |
+| An edit disappeared | Check the folder and [look for a tab backup](#recover-unsaved-changes). A rendered preview can help you retype text. |
+| A tab is stale | Keep it open. Download your changes privately and compare with the newest saved version in a fresh tab. |
+| The contact form says Demo | Local and downloaded previews simulate delivery. Check the saved mode and the [built-site test](#set-up-the-contact-form). |
 | A build failed | Read the first useful error in the [build log](https://developers.cloudflare.com/pages/configuration/debugging-pages/). Check Node, the lockfile, image paths and required project fields. |
 | AI changed the words but the site still looks the same | Check for a proposed change that hasn’t been merged. A chat suggestion or cloud task alone leaves `main` unchanged. |
 | The live page hasn’t changed | Compare the local commit, GitHub’s `main` and the deployed commit. Check automatic builds and the production address before refreshing. |

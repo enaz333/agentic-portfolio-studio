@@ -1,0 +1,66 @@
+{
+  "slug": "loop-lab",
+  "route": "/loop-lab",
+  "title": "Loop Lab",
+  "description": "A modular pattern for record sleeves, built from a single curved tile.",
+  "role": "Graphic designer",
+  "award": "",
+  "context": "",
+  "palette": {
+    "accent": "#7960AD",
+    "textShade": "#422E72",
+    "mobileBase": "#59428A",
+    "middle": "#E9DEF9"
+  },
+  "gallery": [
+    {
+      "src": "assets/web/print-1.png",
+      "alt": "Curved bands of violet, orange and pink on a cream grid.",
+      "caption": "The first layout follows a repeating beat."
+    },
+    {
+      "src": "assets/web/print-2.png",
+      "alt": "A second arrangement of curved tiles with a violet background.",
+      "caption": "Turning every other tile breaks up the rhythm."
+    }
+  ],
+  "highlights": [
+    {
+      "title": "One tile",
+      "text": "A quarter circle connects two sides of a square."
+    },
+    {
+      "title": "Four rotations",
+      "text": "I turned the tile to create loops and longer paths."
+    },
+    {
+      "title": "Two sleeves",
+      "text": "Each record gets a different arrangement of the same pieces."
+    }
+  ],
+  "status": "ready",
+  "pdf": {
+    "coverImages": [],
+    "include": false
+  },
+  "editorialMode": "html",
+  "metadata": [
+    {
+      "kind": "role",
+      "label": "Role",
+      "text": "Graphic designer"
+    },
+    {
+      "kind": "custom",
+      "label": "Medium",
+      "text": "Print design"
+    },
+    {
+      "kind": "custom",
+      "label": "",
+      "text": "Sample project"
+    }
+  ],
+  "credits": "",
+  "highlightsEnabled": false
+}

@@ -157,3 +157,67 @@ test('loopback only, temporary previews and no local publishing',async t=>{
     assert.match(Buffer.from(await zip.arrayBuffer()).toString(),/Temporary test edit/);
   }
 });
+
+test('contact settings are validated and previews never receive a submission endpoint',()=>{
+  const s=blank(), opening=JSON.parse(s.files[openingPath]);
+  const profile={name:'Sam <Jones>',mode:'form',endpoint:'https://forms.example.com/messages',website:'https://example.com/'};
+  const render=preview=>{
+    s.files[openingPath]=JSON.stringify({...opening,profile});
+    return publicFiles(s,{preview}).pages['index.html'];
+  };
+  assert.match(render(false),/Sam &lt;Jones&gt;/);
+  assert.match(render(false),/data-mode="form"/);
+  assert.match(render(true),/data-mode="demo"/);
+  assert.doesNotMatch(render(true),/forms\.example/);
+  assert.doesNotMatch(renderer(s,{offline:true}).home(model(s)),/forms\.example/);
+  assert.doesNotMatch(renderer(s,{studio:true}).home(model(s)),/forms\.example/);
+  profile.endpoint='javascript:alert(1)';
+  assert.throws(()=>render(false),/HTTPS/);
+  profile.endpoint='';
+  assert.throws(()=>render(false),/endpoint/);
+  profile.mode='email';
+  assert.throws(()=>render(false),/email/);
+  profile.email='hello@example.com';
+  assert.match(render(false),/data-mode="email"/);
+  profile.mode='hidden';
+  assert.doesNotMatch(render(false),/hello@example|<button class="name-contact"|<details class="project-picker"/);
+});
+
+test('menus follow public order and optional highlights preserve legacy visibility',()=>{
+  const s=blank(), template=model(s).projects[0];
+  const order=['two','untitled','one'];
+  s.files[configPath]=JSON.stringify({title:'Portfolio',projectOrder:order});
+  for(const slug of ['one','two']){
+    const prefix='projects/'+slug+'/';
+    s.files[prefix+'project.json']=JSON.stringify({...template,slug,route:'/'+slug,title:slug,status:'ready',
+      metadata:[{label:'',text:'An alternate description'}],gallery:[{src:'assets/web/test.png',alt:'Example'}],
+      highlights:Array.from({length:3},(_,i)=>({title:'Private '+slug+i,text:'Details'}))});
+    s.files[prefix+'content/blocks.json']=JSON.stringify([{blocks:[{type:'text',heading:'Story',paragraphs:['Story']}]}]);
+    s.assets[prefix+'assets/web/test.png']={url:'/'+slug+'/assets/web/test.png'};
+  }
+  const path='projects/one/project.json', project=JSON.parse(s.files[path]);
+  const build=()=>{
+    s.files[path]=JSON.stringify(project);
+    return publicFiles(s).pages;
+  };
+  const links=page=>[...page.matchAll(/<li><a href="([^"]*#.*?)">/g)].map(match=>match[1]);
+  const opening=JSON.parse(s.files[openingPath]);
+  opening.profile={name:'Example',siteUrl:'https://portfolio.example/'};
+  s.files[openingPath]=JSON.stringify(opening);
+  assert.match(build()['index.html'],/property="og:image" content="https:\/\/portfolio.example\/two\/assets\/web\/test.png"/);
+  project.highlightsEnabled=false;
+  assert.deepEqual(links(build()['index.html']),['#two','#one']);
+  assert.deepEqual(links(build()['one/index.html']),['/#two','/#one']);
+  assert.doesNotMatch(build()['index.html'],/Private one/);
+  project.highlightsEnabled=true;
+  assert.match(build()['index.html'],/Private one/);
+  assert.doesNotMatch(build()['one/index.html'],/Private one/);
+  delete project.highlightsEnabled;
+  assert.match(build()['one/index.html'],/Private one/);
+  project.highlightsEnabled=true;
+  project.highlights=[];
+  assert.throws(build,/highlights/);
+  project.highlightsEnabled=false;
+  project.hidden=true;
+  assert.deepEqual(links(build()['index.html']),['#two']);
+});

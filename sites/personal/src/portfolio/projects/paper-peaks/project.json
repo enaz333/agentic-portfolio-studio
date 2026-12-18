@@ -1,0 +1,66 @@
+{
+  "slug": "paper-peaks",
+  "route": "/paper-peaks",
+  "title": "Paper Peaks",
+  "description": "A pair of paper landscapes made from the same five colors.",
+  "role": "Illustrator",
+  "award": "",
+  "context": "",
+  "palette": {
+    "accent": "#357A7D",
+    "textShade": "#16494D",
+    "mobileBase": "#256468",
+    "middle": "#D8EFEB"
+  },
+  "gallery": [
+    {
+      "src": "assets/web/print-1.png",
+      "alt": "A cream sun above overlapping teal hills and a coral sky.",
+      "caption": "The first cut set the horizon."
+    },
+    {
+      "src": "assets/web/print-2.png",
+      "alt": "A low sun between ridges of blue and green paper.",
+      "caption": "I lowered the sun to draw the eye into the valley."
+    }
+  ],
+  "highlights": [
+    {
+      "title": "One palette",
+      "text": "I used the same five colors for both scenes."
+    },
+    {
+      "title": "Offcuts",
+      "text": "The curve left over from one hill became the edge of the next."
+    },
+    {
+      "title": "Time of day",
+      "text": "Moving the sun changed the scene without changing the sky."
+    }
+  ],
+  "status": "ready",
+  "pdf": {
+    "coverImages": [],
+    "include": false
+  },
+  "editorialMode": "html",
+  "metadata": [
+    {
+      "kind": "role",
+      "label": "Role",
+      "text": "Illustrator"
+    },
+    {
+      "kind": "custom",
+      "label": "Medium",
+      "text": "Layered paper"
+    },
+    {
+      "kind": "custom",
+      "label": "",
+      "text": "Sample project"
+    }
+  ],
+  "credits": "",
+  "highlightsEnabled": true
+}
